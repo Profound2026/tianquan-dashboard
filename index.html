@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b2545">
+<title>证道天泉 · 经营看板（只读）</title>
+<style>
+:root{--navy:#0b2545;--blue:#2465ec;--ink:#172b4d;--muted:#64748b;--line:#e3ebf5;--bg:#f2f6fb;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.top{background:linear-gradient(120deg,#081b33 0%,#0d2f57 55%,#134a7a 100%);color:#fff;padding:18px 0 46px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:40px;flex:none}
+.brand strong{display:block;font-size:20px;letter-spacing:2px;font-weight:700}
+.brand small{display:block;font-size:12px;color:#a9c7e8;letter-spacing:1px}
+.nav .meta{font-size:12px;color:#bcd4ee;text-align:right}
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:26px}
+.hero h1{margin:8px 0 6px;font-size:32px;letter-spacing:1px}
+.hero p{margin:0;color:#c9dcef;font-size:14px;max-width:760px}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:2px;color:#0b2545;background:#e9c964;padding:3px 10px;border-radius:999px;font-weight:700}
+.status{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#e7f1fc;font-size:12px;border-radius:999px;padding:6px 12px}
+main{margin-top:-26px;padding-bottom:40px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metric{background:var(--card);border-radius:14px;padding:18px 18px 16px;box-shadow:0 8px 24px rgba(12,40,77,.08);border:1px solid rgba(255,255,255,.7)}
+.metric .label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+.metric .value{font-size:25px;font-weight:800;color:var(--navy);margin:8px 0 6px;line-height:1.25;word-break:break-word}
+.metric .note{font-size:12px;color:var(--muted);line-height:1.5}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;margin-top:16px;box-shadow:0 6px 20px rgba(12,40,77,.06);border:1px solid #edf2f9}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--navy);letter-spacing:.5px}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th{background:#f3f7fc;color:#324a66;text-align:left;padding:10px 12px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;letter-spacing:.3px}
+td{padding:10px 12px;border-bottom:1px solid #eef3f9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafcff}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+ul.list{margin:10px 0 0;padding-left:20px;font-size:13px}
+ul.list li{margin:5px 0}
+code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px;background:#eef4fb;color:#17406b;padding:2px 6px;border-radius:5px;word-break:break-word}
+.tpl-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tpl-row:last-child{border-bottom:none}
+.tpl-tag{flex:none;background:var(--navy);color:#fff;font-size:12px;border-radius:6px;padding:3px 9px;margin-top:2px}
+.tpl-body{flex:1;min-width:0}
+.tpl-body .t{display:block;margin-bottom:6px}
+.tpl-body .e{color:var(--muted)}
+.copy-btn{flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:12px;border-radius:6px;padding:4px 10px;cursor:pointer}
+.copy-btn:hover{background:#f0f6ff}
+.rules{margin:12px 0 0;padding-left:20px;font-size:13px;color:#2c405c}
+.rules li{margin:5px 0}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+footer{margin-top:22px;color:#7b8ba0;font-size:12px;line-height:1.7;text-align:center}
+footer strong{color:#516580}
+@media(max-width:980px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:27px}}
+@media(max-width:560px){.wrap{padding:0 14px}.metrics{grid-template-columns:1fr}.metric .value{font-size:22px}.hero{padding-bottom:8px}.nav .meta{text-align:left}.status{align-items:flex-start}.card{padding:16px 14px}}
+@media print{.top{background:#0b2545!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.card,.metric{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><defs><linearGradient id="drop" x2="0.9" y2="1"><stop stop-color="#25bdf0"/><stop offset="1" stop-color="#2054e3"/></linearGradient></defs><path fill="url(#drop)" d="M20 1C15 8 2 19 2 28a18 17 0 0036 0C38 19 25 8 20 1Z"/><path d="M3 28Q10 20 20 26T38 24C30 41 13 22 3 31Z" fill="white"/><path d="M5 34Q10 29 19 33T36 31Q30 40 19 35T5 34" fill="#8ce2ff"/></svg>
+        <div><strong>证道天泉</strong><small>经营看板 · 只读</small></div>
+      </div>
+      <div class="meta" id="updated"></div>
+    </div>
+    <div class="hero">
+      <div>
+        <span class="eyebrow">READ ONLY</span>
+        <h1>经营看板</h1>
+        <p id="notice"></p>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="metrics" id="metrics" aria-label="核心指标"></section>
+  <div id="sections"></div>
+  <section class="card" id="report">
+    <h2>怎么报数</h2>
+    <p class="sub">在飞书「天泉市场部」群 @小证工作，按下面任一模板发一条消息即可。</p>
+    <div id="templates"></div>
+    <ul class="rules" id="rules"></ul>
+  </section>
+  <section class="card" id="entries-card">
+    <h2>最近记录</h2>
+    <div id="entries"></div>
+  </section>
+  <footer>
+    <div id="source"></div>
+    <div><strong>内部资料 · 请勿外传</strong> · 本页为只读静态快照，由小证工作生成并同步</div>
+  </footer>
+</main>
+<script id="data" type="application/json">{"meta":{"title":"证道天泉 · 经营看板","updated_at":"2026-12-31 18:05","status":"已核实历史数据快照","source":"飞书「天泉市场部」群聊（2026-11-23 至 12-31，639 条）、群文件《水站出入库表(2)(3).xlsx》、12/03 及 12/19 定价图、《证道天泉成本重算报告（2026-12-29）》","notice":"本页为只读静态快照，由小证工作生成并同步到 GitHub Pages。正式账套在《天泉本机服务器》录入后，管理员点击「发布只读页」即可更新本页。","version":null},"metrics":[{"label":"已核实采购及费用（含零星运费）","value":"38,244.10 元","note":"截至 2026-12-31，含税口径；其中水款 20,800 元为 1,000 箱+600 桶整单，不是首批成本"},{"label":"首批成本（200 箱+50 桶）","value":"5,217.56 元","note":"22.73 元/箱、13.42 元/桶（0.947 元/瓶）；运费按容量、搬运按件分摊"},{"label":"首批可追踪结存","value":"60 箱 + 3 桶","note":"《水站出入库表(3)》，截至 2026-12-13；仅陈玲玲处首批余量，不含第二批/东莞/深圳"},{"label":"武汉订单毛利","value":"767.00 元 · 22.83%","note":"收款 3,360 元（货款 2,600+运费 760）；货品成本 1,912+运费 681=2,593 元"}],"sections":[{"title":"价格参考","type":"table","headers":["商品","档位","价格","定价图毛利率"],"rows":[["360ml","渠道供货（≥100件）","26 元/件（1.08 元/瓶）","12.2%"],["360ml","企业团购/定制（≥50件）","30 元/件（1.25 元/瓶）","23.9%"],["360ml","零售指导价","36 元/件（1.5 元/瓶）","36.6%"],["360ml","单瓶现饮","2.5–3.0 元/瓶","62–68%"],["15L","水站/经销供货","18 元/桶","17.9%"],["15L","直营送水上门","24 元/桶","38.5%（扣 4–5 元配送费后净 19–22%）"],["15L","高端/礼品装","26–28 元/桶","43–47%"]],"note":"12/19 知临：小区团购参照第二档（30 元/箱、24 元/桶）。定价图为参考，尚未见正式定稿，系统应按实际成本重算。12/03 李春提议（桶 20 元、箱 25.8 元、买 20 送 3、980 元水卡）未确认采纳；诗社会员送 12 桶+12 箱为知临口头确定。"},{"title":"首批成本（200 箱+50 桶）","type":"table","headers":["成本项","360ml（元/箱）","15L（元/桶）","口径"],"rows":[["水","16.00","8.00","采购发票含税单价"],["纸箱","2.16","—","含税含运 2.16 元/个"],["标签","0.96","0.25","360ml 24 张×0.04；15L 0.25 元/张"],["收缩膜","—","0.035","15L 0.035 元/张"],["铜版（印刷模具）","—","0.046154","600 元÷13,000 个 15L 标签"],["首批运费","2.01","3.49","577 元按容量分（1,728 升 : 750 升）"],["首批搬运","1.60","1.60","400 元÷250 件"],["合计（元）","22.73","13.42","200 箱=4,546.36；50 桶=671.19；总计 5,217.56"]],"note":"首批总计 5,217.56 元；运费按容量分摊（0.23285 元/升），搬运按件分摊（250 件，1.60 元/件）。"},{"title":"库存与出入库","type":"table","headers":["项目","数量","说明"],"rows":[["首批入库","200 箱 + 50 桶","11/30 入账；11/29 发运 199 箱+50 桶，1 箱留样检测"],["损耗/试喝/留样","破损 1 桶、试喝 1 箱、留样 1 箱","水站出入库表(3)"],["首批结存","60 箱 + 3 桶","截至 2026-12-13；陈玲玲处，与口头一致"],["未入表","第二批 300 箱 + 100 桶","12/08 发运至武汉、韶关南华禅寺、东莞；12/19 口头：东莞仓不到 200 箱、约 30 桶，深圳 28 箱、不到 10 桶"],["待生产","475 箱 + 100 桶","12/28 计划，尚未发生，不计入已发生成本"]],"note":"《水站出入库表(3)》只记首批；第二批及后续出入库需在正式账套补齐。"},{"title":"已核实订单","type":"table","headers":["日期","客户","商品/数量","收款","成本","毛利"],"rows":[["12/04","武汉罗丹","360ml 100 箱 @26 元","3,360 元（货款 2,600+运费 760）","2,593 元（货品 1,912+运费 681）","767 元（22.83%）"]],"note":"毛利 = 收款 - 货品成本 - 实付运费；含运费收入 760 元。"},{"title":"待补数据","type":"list","items":["仓储费、公司及人工成本、设计费、其他包装、第三方检测（华策/北京机构）、1% 以外的税费口径","16 元/箱是否含透明瓶盖；15L 8 元是否含盖/提手","12/28「纸箱 18 元+运费」的口径","最终定价尚未定稿；水卡、买赠、套餐仅见提议或口头规则","第二批及 100 桶的库存与去向；12/19 口头库存与出入库表不一致处","客户台账模板（李春微信发来）；每笔出库属销售/供养/赠送/自用及收款状态"]}],"templates":[{"type":"发货","template":"@小证工作 发货｜日期｜客户｜商品｜数量｜单价｜运费｜发货来源｜备注","example":"@小证工作 发货｜12-31｜武汉罗丹｜360ml｜100箱｜26元/箱｜760元｜水厂直发"},{"type":"收款","template":"@小证工作 收款｜日期｜客户｜金额｜对应发货日期｜收款方式","example":"@小证工作 收款｜12-31｜武汉罗丹｜3360元｜12-04｜对公转账"},{"type":"采购入库","template":"@小证工作 采购入库｜日期｜供应商｜项目｜数量｜单价｜运费｜入库仓","example":"@小证工作 采购入库｜12-31｜寻乌县项山泉｜360ml｜200箱｜16元/箱｜577元｜东莞仓"},{"type":"费用","template":"@小证工作 费用｜日期｜项目｜金额｜说明","example":"@小证工作 费用｜12-31｜仓库租金｜800元｜东莞仓12月"},{"type":"供养","template":"@小证工作 供养｜日期｜受供对象｜商品｜数量｜运费｜说明","example":"@小证工作 供养｜12-31｜东华禅寺｜360ml｜20箱｜0元｜供养"}],"rules":["用竖线「｜」分隔；不确定的项目写「待定」；日期写「12-31」或「2026-12-31」。","商品写「360ml」或「15L」；数量写「100箱」「50桶」；金额写数字，可带「元」。","按模板报的，小证校验后直接入账并回一条摘要；信息不全或口径不清的，小证先回「待确认」，确认后再入账。","写错可在群里回复「@小证工作 撤销上一笔」；图片、Excel 也可以 @小证工作 发来，由小证提取后回摘要确认。","录入前提：这台电脑与 DSH 在线；离线期间的消息开机后补录。本页是只读快照，每次入账后自动更新。"],"entries":[]}</script>
+<script>
+(function(){
+  'use strict';
+  function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined&&text!==null)e.textContent=String(text); return e;}
+  var D;
+  try{D=JSON.parse(document.getElementById('data').textContent);}catch(e){document.body.textContent='数据读取失败';return;}
+  var M=D.meta||{};
+  document.title=(M.title||'证道天泉 · 经营看板')+'（只读）';
+  document.getElementById('updated').textContent='更新于 '+(M.updated_at||'—');
+  document.getElementById('notice').textContent=M.notice||'';
+  var st=document.getElementById('status');
+  st.appendChild(el('span','pill','只读 · 不可在线修改'));
+  if(M.status)st.appendChild(el('span','pill',M.status));
+  if(M.version)st.appendChild(el('span','pill','账本第 '+M.version+' 版'));
+  var mw=document.getElementById('metrics');
+  (D.metrics||[]).forEach(function(m){var c=el('div','metric'); c.appendChild(el('div','label',m.label)); c.appendChild(el('div','value',m.value)); c.appendChild(el('div','note',m.note||'')); mw.appendChild(c);});
+  function table(headers, rows){
+    var w=el('div','table-wrap'); var t=el('table');
+    var th=el('thead'); var tr=el('tr'); (headers||[]).forEach(function(h){tr.appendChild(el('th','',h));}); th.appendChild(tr); t.appendChild(th);
+    var tb=el('tbody'); (rows||[]).forEach(function(r){var tr2=el('tr'); (r||[]).forEach(function(c){tr2.appendChild(el('td','',c));}); tb.appendChild(tr2);}); t.appendChild(tb);
+    w.appendChild(t); return w;
+  }
+  var sw=document.getElementById('sections');
+  (D.sections||[]).forEach(function(s){
+    var c=el('section','card'); c.appendChild(el('h2','',s.title));
+    if(s.type==='list'){ var ul=el('ul','list'); (s.items||[]).forEach(function(x){ul.appendChild(el('li','',x));}); c.appendChild(ul); }
+    else if(s.type==='table'){ c.appendChild(table(s.headers,s.rows)); }
+    else if(s.type==='text'){ (s.paragraphs||[]).forEach(function(x){c.appendChild(el('p','note',x));}); }
+    if(s.note)c.appendChild(el('p','note',s.note));
+    sw.appendChild(c);
+  });
+  var tw=document.getElementById('templates');
+  (D.templates||[]).forEach(function(t){
+    var row=el('div','tpl-row'); row.appendChild(el('span','tpl-tag',t.type));
+    var b=el('div','tpl-body'); var c1=el('code','t',t.template); b.appendChild(c1);
+    if(t.example){var c2=el('code','e',t.example); b.appendChild(c2);} row.appendChild(b);
+    var btn=el('button','copy-btn','复制'); btn.type='button';
+    btn.addEventListener('click',function(){copyText(t.template,btn);}); row.appendChild(btn); tw.appendChild(row);
+  });
+  var rw=document.getElementById('rules'); (D.rules||[]).forEach(function(x){rw.appendChild(el('li','',x));});
+  var ew=document.getElementById('entries');
+  if(!D.entries||!D.entries.length){ew.appendChild(el('div','empty','暂无记录。'));}
+  else{ew.appendChild(table(['时间','类型','摘要'],D.entries.map(function(e){return [e.time||'',e.type||'',e.summary||''];})))}
+  document.getElementById('source').textContent='来源：'+(M.source||'证道天泉内部台账');
+  function copyText(text,btn){
+    function ok(){var old=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=old;},1200);}
+    function fb(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb);}else{fb();}
+  }
+})();
+</script>
+</body>
+</html>
