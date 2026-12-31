@@ -1,159 +1,622 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="googlebot" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b2545">
-<title>证道天泉 · 经营看板（只读）</title>
-<style>
-:root{--navy:#0b2545;--blue:#2465ec;--ink:#172b4d;--muted:#64748b;--line:#e3ebf5;--bg:#f2f6fb;--card:#ffffff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.top{background:linear-gradient(120deg,#081b33 0%,#0d2f57 55%,#134a7a 100%);color:#fff;padding:18px 0 46px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:34px;height:40px;flex:none}
-.brand strong{display:block;font-size:20px;letter-spacing:2px;font-weight:700}
-.brand small{display:block;font-size:12px;color:#a9c7e8;letter-spacing:1px}
-.nav .meta{font-size:12px;color:#bcd4ee;text-align:right}
-.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:26px}
-.hero h1{margin:8px 0 6px;font-size:32px;letter-spacing:1px}
-.hero p{margin:0;color:#c9dcef;font-size:14px;max-width:760px}
-.eyebrow{display:inline-block;font-size:11px;letter-spacing:2px;color:#0b2545;background:#e9c964;padding:3px 10px;border-radius:999px;font-weight:700}
-.status{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#e7f1fc;font-size:12px;border-radius:999px;padding:6px 12px}
-main{margin-top:-26px;padding-bottom:40px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.metric{background:var(--card);border-radius:14px;padding:18px 18px 16px;box-shadow:0 8px 24px rgba(12,40,77,.08);border:1px solid rgba(255,255,255,.7)}
-.metric .label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.5px}
-.metric .value{font-size:25px;font-weight:800;color:var(--navy);margin:8px 0 6px;line-height:1.25;word-break:break-word}
-.metric .note{font-size:12px;color:var(--muted);line-height:1.5}
-.card{background:var(--card);border-radius:14px;padding:20px 22px;margin-top:16px;box-shadow:0 6px 20px rgba(12,40,77,.06);border:1px solid #edf2f9}
-.card h2{margin:0 0 4px;font-size:17px;color:var(--navy);letter-spacing:.5px}
-.card .sub{font-size:12px;color:var(--muted);margin:0 0 12px}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
-th{background:#f3f7fc;color:#324a66;text-align:left;padding:10px 12px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;letter-spacing:.3px}
-td{padding:10px 12px;border-bottom:1px solid #eef3f9;vertical-align:top}
-tr:last-child td{border-bottom:none}
-tbody tr:nth-child(even){background:#fafcff}
-.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
-ul.list{margin:10px 0 0;padding-left:20px;font-size:13px}
-ul.list li{margin:5px 0}
-code{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px;background:#eef4fb;color:#17406b;padding:2px 6px;border-radius:5px;word-break:break-word}
-.tpl-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
-.tpl-row:last-child{border-bottom:none}
-.tpl-tag{flex:none;background:var(--navy);color:#fff;font-size:12px;border-radius:6px;padding:3px 9px;margin-top:2px}
-.tpl-body{flex:1;min-width:0}
-.tpl-body .t{display:block;margin-bottom:6px}
-.tpl-body .e{color:var(--muted)}
-.copy-btn{flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:12px;border-radius:6px;padding:4px 10px;cursor:pointer}
-.copy-btn:hover{background:#f0f6ff}
-.rules{margin:12px 0 0;padding-left:20px;font-size:13px;color:#2c405c}
-.rules li{margin:5px 0}
-.empty{color:var(--muted);font-size:13px;padding:6px 0}
-footer{margin-top:22px;color:#7b8ba0;font-size:12px;line-height:1.7;text-align:center}
-footer strong{color:#516580}
-@media(max-width:980px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:27px}}
-@media(max-width:560px){.wrap{padding:0 14px}.metrics{grid-template-columns:1fr}.metric .value{font-size:22px}.hero{padding-bottom:8px}.nav .meta{text-align:left}.status{align-items:flex-start}.card{padding:16px 14px}}
-@media print{.top{background:#0b2545!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.card,.metric{box-shadow:none}}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <div class="nav">
-      <div class="brand">
-        <svg viewBox="0 0 40 46" aria-hidden="true"><defs><linearGradient id="drop" x2="0.9" y2="1"><stop stop-color="#25bdf0"/><stop offset="1" stop-color="#2054e3"/></linearGradient></defs><path fill="url(#drop)" d="M20 1C15 8 2 19 2 28a18 17 0 0036 0C38 19 25 8 20 1Z"/><path d="M3 28Q10 20 20 26T38 24C30 41 13 22 3 31Z" fill="white"/><path d="M5 34Q10 29 19 33T36 31Q30 40 19 35T5 34" fill="#8ce2ff"/></svg>
-        <div><strong>证道天泉</strong><small>经营看板 · 只读</small></div>
-      </div>
-      <div class="meta" id="updated"></div>
-    </div>
-    <div class="hero">
-      <div>
-        <span class="eyebrow">READ ONLY</span>
-        <h1>经营看板</h1>
-        <p id="notice"></p>
-      </div>
-      <div class="status" id="status"></div>
-    </div>
-  </div>
-</header>
-<main class="wrap">
-  <section class="metrics" id="metrics" aria-label="核心指标"></section>
-  <div id="sections"></div>
-  <section class="card" id="report">
-    <h2>怎么报数</h2>
-    <p class="sub">在飞书「天泉市场部」群 @小证工作，按下面任一模板发一条消息即可。</p>
-    <div id="templates"></div>
-    <ul class="rules" id="rules"></ul>
-  </section>
-  <section class="card" id="entries-card">
-    <h2>最近记录</h2>
-    <div id="entries"></div>
-  </section>
-  <footer>
-    <div id="source"></div>
-    <div><strong>内部资料 · 请勿外传</strong> · 本页为只读静态快照，由小证工作生成并同步</div>
-  </footer>
-</main>
-<script id="data" type="application/json">{"meta":{"title":"证道天泉 · 经营看板","updated_at":"2026-12-31 18:05","status":"已核实历史数据快照","source":"飞书「天泉市场部」群聊（2026-11-23 至 12-31，639 条）、群文件《水站出入库表(2)(3).xlsx》、12/03 及 12/19 定价图、《证道天泉成本重算报告（2026-12-29）》","notice":"本页为只读静态快照，由小证工作生成并同步到 GitHub Pages。正式账套在《天泉本机服务器》录入后，管理员点击「发布只读页」即可更新本页。","version":null},"metrics":[{"label":"已核实采购及费用（含零星运费）","value":"38,244.10 元","note":"截至 2026-12-31，含税口径；其中水款 20,800 元为 1,000 箱+600 桶整单，不是首批成本"},{"label":"首批成本（200 箱+50 桶）","value":"5,217.56 元","note":"22.73 元/箱、13.42 元/桶（0.947 元/瓶）；运费按容量、搬运按件分摊"},{"label":"首批可追踪结存","value":"60 箱 + 3 桶","note":"《水站出入库表(3)》，截至 2026-12-13；仅陈玲玲处首批余量，不含第二批/东莞/深圳"},{"label":"武汉订单毛利","value":"767.00 元 · 22.83%","note":"收款 3,360 元（货款 2,600+运费 760）；货品成本 1,912+运费 681=2,593 元"}],"sections":[{"title":"价格参考","type":"table","headers":["商品","档位","价格","定价图毛利率"],"rows":[["360ml","渠道供货（≥100件）","26 元/件（1.08 元/瓶）","12.2%"],["360ml","企业团购/定制（≥50件）","30 元/件（1.25 元/瓶）","23.9%"],["360ml","零售指导价","36 元/件（1.5 元/瓶）","36.6%"],["360ml","单瓶现饮","2.5–3.0 元/瓶","62–68%"],["15L","水站/经销供货","18 元/桶","17.9%"],["15L","直营送水上门","24 元/桶","38.5%（扣 4–5 元配送费后净 19–22%）"],["15L","高端/礼品装","26–28 元/桶","43–47%"]],"note":"12/19 知临：小区团购参照第二档（30 元/箱、24 元/桶）。定价图为参考，尚未见正式定稿，系统应按实际成本重算。12/03 李春提议（桶 20 元、箱 25.8 元、买 20 送 3、980 元水卡）未确认采纳；诗社会员送 12 桶+12 箱为知临口头确定。"},{"title":"首批成本（200 箱+50 桶）","type":"table","headers":["成本项","360ml（元/箱）","15L（元/桶）","口径"],"rows":[["水","16.00","8.00","采购发票含税单价"],["纸箱","2.16","—","含税含运 2.16 元/个"],["标签","0.96","0.25","360ml 24 张×0.04；15L 0.25 元/张"],["收缩膜","—","0.035","15L 0.035 元/张"],["铜版（印刷模具）","—","0.046154","600 元÷13,000 个 15L 标签"],["首批运费","2.01","3.49","577 元按容量分（1,728 升 : 750 升）"],["首批搬运","1.60","1.60","400 元÷250 件"],["合计（元）","22.73","13.42","200 箱=4,546.36；50 桶=671.19；总计 5,217.56"]],"note":"首批总计 5,217.56 元；运费按容量分摊（0.23285 元/升），搬运按件分摊（250 件，1.60 元/件）。"},{"title":"库存与出入库","type":"table","headers":["项目","数量","说明"],"rows":[["首批入库","200 箱 + 50 桶","11/30 入账；11/29 发运 199 箱+50 桶，1 箱留样检测"],["损耗/试喝/留样","破损 1 桶、试喝 1 箱、留样 1 箱","水站出入库表(3)"],["首批结存","60 箱 + 3 桶","截至 2026-12-13；陈玲玲处，与口头一致"],["未入表","第二批 300 箱 + 100 桶","12/08 发运至武汉、韶关南华禅寺、东莞；12/19 口头：东莞仓不到 200 箱、约 30 桶，深圳 28 箱、不到 10 桶"],["待生产","475 箱 + 100 桶","12/28 计划，尚未发生，不计入已发生成本"]],"note":"《水站出入库表(3)》只记首批；第二批及后续出入库需在正式账套补齐。"},{"title":"已核实订单","type":"table","headers":["日期","客户","商品/数量","收款","成本","毛利"],"rows":[["12/04","武汉罗丹","360ml 100 箱 @26 元","3,360 元（货款 2,600+运费 760）","2,593 元（货品 1,912+运费 681）","767 元（22.83%）"]],"note":"毛利 = 收款 - 货品成本 - 实付运费；含运费收入 760 元。"},{"title":"待补数据","type":"list","items":["仓储费、公司及人工成本、设计费、其他包装、第三方检测（华策/北京机构）、1% 以外的税费口径","16 元/箱是否含透明瓶盖；15L 8 元是否含盖/提手","12/28「纸箱 18 元+运费」的口径","最终定价尚未定稿；水卡、买赠、套餐仅见提议或口头规则","第二批及 100 桶的库存与去向；12/19 口头库存与出入库表不一致处","客户台账模板（李春微信发来）；每笔出库属销售/供养/赠送/自用及收款状态"]}],"templates":[{"type":"发货","template":"@小证工作 发货｜日期｜客户｜商品｜数量｜单价｜运费｜发货来源｜备注","example":"@小证工作 发货｜12-31｜武汉罗丹｜360ml｜100箱｜26元/箱｜760元｜水厂直发"},{"type":"收款","template":"@小证工作 收款｜日期｜客户｜金额｜对应发货日期｜收款方式","example":"@小证工作 收款｜12-31｜武汉罗丹｜3360元｜12-04｜对公转账"},{"type":"采购入库","template":"@小证工作 采购入库｜日期｜供应商｜项目｜数量｜单价｜运费｜入库仓","example":"@小证工作 采购入库｜12-31｜寻乌县项山泉｜360ml｜200箱｜16元/箱｜577元｜东莞仓"},{"type":"费用","template":"@小证工作 费用｜日期｜项目｜金额｜说明","example":"@小证工作 费用｜12-31｜仓库租金｜800元｜东莞仓12月"},{"type":"供养","template":"@小证工作 供养｜日期｜受供对象｜商品｜数量｜运费｜说明","example":"@小证工作 供养｜12-31｜东华禅寺｜360ml｜20箱｜0元｜供养"}],"rules":["用竖线「｜」分隔；不确定的项目写「待定」；日期写「12-31」或「2026-12-31」。","商品写「360ml」或「15L」；数量写「100箱」「50桶」；金额写数字，可带「元」。","按模板报的，小证校验后直接入账并回一条摘要；信息不全或口径不清的，小证先回「待确认」，确认后再入账。","写错可在群里回复「@小证工作 撤销上一笔」；图片、Excel 也可以 @小证工作 发来，由小证提取后回摘要确认。","录入前提：这台电脑与 DSH 在线；离线期间的消息开机后补录。本页是只读快照，每次入账后自动更新。"],"entries":[]}</script>
-<script>
-(function(){
-  'use strict';
-  function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined&&text!==null)e.textContent=String(text); return e;}
-  var D;
-  try{D=JSON.parse(document.getElementById('data').textContent);}catch(e){document.body.textContent='数据读取失败';return;}
-  var M=D.meta||{};
-  document.title=(M.title||'证道天泉 · 经营看板')+'（只读）';
-  document.getElementById('updated').textContent='更新于 '+(M.updated_at||'—');
-  document.getElementById('notice').textContent=M.notice||'';
-  var st=document.getElementById('status');
-  st.appendChild(el('span','pill','只读 · 不可在线修改'));
-  if(M.status)st.appendChild(el('span','pill',M.status));
-  if(M.version)st.appendChild(el('span','pill','账本第 '+M.version+' 版'));
-  var mw=document.getElementById('metrics');
-  (D.metrics||[]).forEach(function(m){var c=el('div','metric'); c.appendChild(el('div','label',m.label)); c.appendChild(el('div','value',m.value)); c.appendChild(el('div','note',m.note||'')); mw.appendChild(c);});
-  function table(headers, rows){
-    var w=el('div','table-wrap'); var t=el('table');
-    var th=el('thead'); var tr=el('tr'); (headers||[]).forEach(function(h){tr.appendChild(el('th','',h));}); th.appendChild(tr); t.appendChild(th);
-    var tb=el('tbody'); (rows||[]).forEach(function(r){var tr2=el('tr'); (r||[]).forEach(function(c){tr2.appendChild(el('td','',c));}); tb.appendChild(tr2);}); t.appendChild(tb);
-    w.appendChild(t); return w;
-  }
-  var sw=document.getElementById('sections');
-  (D.sections||[]).forEach(function(s){
-    var c=el('section','card'); c.appendChild(el('h2','',s.title));
-    if(s.type==='list'){ var ul=el('ul','list'); (s.items||[]).forEach(function(x){ul.appendChild(el('li','',x));}); c.appendChild(ul); }
-    else if(s.type==='table'){ c.appendChild(table(s.headers,s.rows)); }
-    else if(s.type==='text'){ (s.paragraphs||[]).forEach(function(x){c.appendChild(el('p','note',x));}); }
-    if(s.note)c.appendChild(el('p','note',s.note));
-    sw.appendChild(c);
-  });
-  var tw=document.getElementById('templates');
-  (D.templates||[]).forEach(function(t){
-    var row=el('div','tpl-row'); row.appendChild(el('span','tpl-tag',t.type));
-    var b=el('div','tpl-body'); var c1=el('code','t',t.template); b.appendChild(c1);
-    if(t.example){var c2=el('code','e',t.example); b.appendChild(c2);} row.appendChild(b);
-    var btn=el('button','copy-btn','复制'); btn.type='button';
-    btn.addEventListener('click',function(){copyText(t.template,btn);}); row.appendChild(btn); tw.appendChild(row);
-  });
-  var rw=document.getElementById('rules'); (D.rules||[]).forEach(function(x){rw.appendChild(el('li','',x));});
-  var ew=document.getElementById('entries');
-  if(!D.entries||!D.entries.length){ew.appendChild(el('div','empty','暂无记录。'));}
-  else{ew.appendChild(table(['时间','类型','摘要'],D.entries.map(function(e){return [e.time||'',e.type||'',e.summary||''];})))}
-  document.getElementById('source').textContent='来源：'+(M.source||'证道天泉内部台账');
-  function copyText(text,btn){
-    function ok(){var old=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=old;},1200);}
-    function fb(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb);}else{fb();}
-  }
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><meta name="robots" content="noindex,nofollow,noarchive"><title>证道天泉 · 经营台账（只读快照）</title><style>*{box-sizing:border-box} :root{--bg:#f5f7fb;--blue:#2465ec;--line:#e7ecf3;--ink:#172842;--mut:#79889e;--green:#059c81;--red:#dd5353;--side:218px;--gap:20px;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}body,h1,h2,h3,p{margin:0}body{background:var(--bg)}button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;gap:7px;justify-content:center;border:0;border-radius:8px;background:transparent;padding:8px 12px;white-space:nowrap;transition:background .15s,color .15s}button:hover{color:var(--blue);background:#edf4ff}button:disabled{opacity:.6;cursor:default}svg{flex:none;vertical-align:middle}b,strong,h1,h2,h3{font-weight:650}small,.mut{color:var(--mut);font-size:12px}h1{font-size:25px;letter-spacing:.5px}h2{font-size:16px}h3{font-size:14px}.flex,.between,.row,.brand,header,.tools,.tabs,.head,.label,.heading{display:flex;align-items:center;gap:10px}.between,.head,.heading,header{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.grow{flex:1;min-width:0}.right{text-align:right}.stack{display:grid;gap:var(--gap);min-width:0}.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr)}.span{grid-column:1/-1}.blue,.link{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:#cb7916}.link{padding:4px 0;font-size:13px;gap:3px}.link:hover{background:none;color:#164cbb}.btn,.primary{min-height:38px;padding:8px 15px;font-weight:500;font-size:13px}.btn{background:white;border:1px solid #dfe5ef}.primary{background:var(--blue);color:white;box-shadow:0 2px 4px #2267ed20}.primary:hover{background:#1254d5;color:white}.icon{padding:7px;color:#65748d}.mini{padding:4px 9px;font-size:12px}.box, .panel{background:white;border:1px solid var(--line);box-shadow:0 2px 5px #1e477204;border-radius:14px;min-width:0;overflow:hidden}.box{padding:21px 22px}.heading{padding:19px 22px 15px}.box>.heading{padding:0 0 17px}.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;font-weight:500;font-size:12px;white-space:nowrap;background:#edf4ff;color:#2563df}.tag.green{color:#008768;background:#e5f8f1}.tag.amber{color:#bc6c0e;background:#fff4e2}.tag.red{color:#d85151;background:#fff0ef}.tag.gray{color:#72839b;background:#f1f4f8}.dot{display:inline-block;height:7px;width:7px;border-radius:50%;background:currentColor}.avatar,.tile{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;color:#286bf1;background:#ebf2ff}.avatar{border-radius:50%;font-weight:600;background:#dfeaff}.teal{color:#099d90;background:#e3f8f5}.purple{color:#8058da;background:#f2eeff}.orange{color:#ea8a25;background:#fff3e3}aside{width:var(--side);position:fixed;inset:0 auto 0 0;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;padding:0 15px 14px;z-index:5}.brand{height:83px;flex:none;padding-left:10px;gap:9px;font-size:19px;font-weight:750;letter-spacing:1.7px}.brand small{display:block;font-size:9px;letter-spacing:2.25px;font-weight:600;color:#7290b1}.nav{width:100%;justify-content:start;color:#556680;gap:13px;border-radius:9px;margin:2px 0;padding:11px 15px;font-size:14px}.active{background:#ebf2ff;color:#1d61e9;font-weight:600}.group{font-size:11px;letter-spacing:1px;color:#92a0b5;padding:19px 15px 6px}.sidetail{margin-top:auto;padding-top:30px}.sidebox{position:relative;background:linear-gradient(150deg,#f1f7ff,#e3efff);padding:16px;border-radius:12px;overflow:hidden;isolation:isolate}.sidebox svg.art{position:absolute;bottom:0;left:0;z-index:-1;width:100%}.sidebox p{color:#657da0;font-size:12px;margin:4px 0 10px}.sidebox button{font-size:12px;padding:0;color:#1b62db}.foot{border-top:1px solid var(--line);margin-top:18px;padding:14px 7px 0;color:#92a1b6;font-size:12px}#shell{margin-left:var(--side)}header{height:66px;padding:0 30px;background:white;border-bottom:1px solid var(--line);font-size:13px;color:#5f708a}.sep{height:21px;border-left:1px solid var(--line);margin:0 7px}.profile{border-radius:50%;color:white;background:linear-gradient(130deg,#5298ff,#2559de);width:33px;height:33px;font-size:14px}.notify{position:relative}.notify:after{content:'';position:absolute;top:5px;right:6px;border:2px solid white;background:#f06b51;border-radius:50%;height:6px;width:6px}main{padding:25px 30px 40px;max-width:1800px;margin:auto}.head{margin-bottom:21px;flex-wrap:wrap}.tabs{background:#eaf0f7;border-radius:8px;gap:2px;padding:4px;max-width:100%;overflow:auto}.tabs button{padding:5px 13px;font-size:13px;color:#64758f;border-radius:6px}.tabs .active{color:#2465ec;background:white;box-shadow:0 1px 5px #2e48621a}.stat{position:relative;padding:19px 20px}.stat .label{font-size:13px;color:#5f7088;gap:9px}.stat .tile{width:32px;height:32px;border-radius:9px}.val{font-size:clamp(21px,1.9vw,32px);letter-spacing:-.6px;font-weight:650;line-height:1.3;margin:12px 0 10px;overflow-wrap:anywhere}.val i{font-style:normal;font-size:.73em;margin-right:3px}.spark{position:absolute;bottom:13px;right:16px;width:31%;max-width:108px;height:37px}.tiny{font-size:12px}.plot{margin:0 -5px;position:relative}.plot svg{display:block;width:100%}.hint{position:absolute;background:#162d4bee;color:white;border-radius:8px;pointer-events:none;padding:10px 14px;font-size:12px;top:19px;z-index:1}.legend{font-size:12px;color:#61728b;gap:16px}.legend i{margin-right:6px}.stock{padding:15px 0 16px;border-bottom:1px solid var(--line)}.stock:first-child{padding-top:0}.stock:last-child{border-bottom:0}.bar{height:9px;border-radius:4px;background:#eef2f8;overflow:hidden;display:flex;gap:2px;margin:12px 0}.bar i{height:100%;display:block}.stock strong{font-size:21px;line-height:1}.stock strong small{font-weight:400;margin-left:4px}.info{background:#f4f8ff;border-radius:8px;padding:11px 13px;color:#536f99;font-size:12px;line-height:1.75}.note{background:#fff7e7;color:#a4681c}.todo{display:flex;width:100%;align-items:center;justify-content:start;gap:12px;text-align:left;border-radius:0;padding:12px 0;border-bottom:1px solid #eef2f7}.todo:last-child{border:0}.todo b{font-weight:500}.todo strong{font-size:16px}.todo small{display:block;font-size:11px}.todo>svg{color:#9cafc8}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}th{font-weight:500;color:#7687a0;background:#f8fafd;font-size:12px}th,td{padding:14px 15px;border-bottom:1px solid #eef2f7}th{padding-block:11px}th:first-child,td:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}tbody tr:last-child td{border-bottom:0}tbody tr[onclick]{cursor:pointer}tbody tr:hover{background:#f8fbff}.empty{text-align:center;color:var(--mut);padding:40px 15px}.toolbar{display:flex;gap:10px;padding:16px 20px;align-items:center;flex-wrap:wrap}.toolbar select{width:auto;max-width:100%}.search{display:flex;align-items:center;background:white;border:1px solid #dfe6ef;border-radius:8px;padding-left:10px;color:#8b9cb1;min-width:140px}.search input{border:0;background:transparent;color:var(--ink);width:205px}.terms{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:14px 0}.terms small{display:block;margin-bottom:3px}.terms b{overflow-wrap:anywhere}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:none}.sub{color:var(--mut);font-size:13px;margin-top:4px}.amount{font-size:21px}.cardlist{align-items:start}.cardlist .box{overflow-wrap:anywhere}.cardlist .row{margin:14px 0}.logoP{background:#eef6ff;border-radius:14px;width:65px;height:78px;display:grid;place-items:center}dialog{width:min(650px,100%);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;border:none;color:var(--ink);padding:0;overflow:hidden;box-shadow:-12px 0 50px #21345014}dialog::backdrop{background:#12274650;backdrop-filter:blur(2px)}body:has(dialog[open]){overflow:hidden}dialog>form{height:100%;display:flex;flex-direction:column}.dtop,.dbot{padding:18px 24px;border-bottom:1px solid var(--line);background:white}.dtop h2{font-size:19px}.dbot{border-top:1px solid var(--line);border-bottom:0;justify-content:end;flex-wrap:wrap;padding-bottom:max(18px,env(safe-area-inset-bottom))}.dmid{flex:1;overflow:auto;padding:22px 24px;overflow-wrap:anywhere}.dmid .grid{gap:15px}.dmid .panel{margin:15px 0}.dmid h3{margin:22px 0 12px}.dmid h3:first-child{margin-top:0}.dmid .info{margin:13px 0}.dmid p{margin:10px 0;line-height:1.8}.field{font-size:13px;color:#53637d;min-width:0;display:block}.field>span{display:block;margin-bottom:6px}input,textarea,select{width:100%;min-width:0;background:white;border:1px solid #dce4ef;color:var(--ink);padding:9px 10px;font-size:13px;outline:0;border-radius:8px}select{cursor:pointer}input:focus,select:focus,textarea:focus,.search:focus-within{border-color:#6293f9;box-shadow:0 0 0 3px #3479eb13}input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}.search input:focus{box-shadow:none}.linebox{border-radius:10px;border:1px solid var(--line);background:#f8fafd;margin-bottom:10px;padding:13px}.linebox .grid{gap:10px;margin-top:10px}.linebox select{flex:1}.linebox .field+.field:not(.grid .field){margin-top:8px}.linebox [id^=pool]:not(:empty){margin-bottom:9px}.preview{padding:12px 17px;background:#f0f6ff;border-radius:10px;margin:15px 0}.preview .between{padding:5px 0;font-size:13px}.preview strong{font-size:17px}.error{color:#bd3c34;background:#fff0ed;padding:10px 20px;font-size:13px}#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);border-radius:10px;color:white;background:#162849;padding:12px 22px;z-index:22;box-shadow:0 5px 24px #12354f26;pointer-events:none}#toast:empty,#mobile,#shade,.phone{display:none}.plain{display:block;text-align:left;white-space:normal;width:100%}.danger{border-color:#f0d0d0;color:#ce4343}.heading .link{font-size:12px}.sticky{position:sticky;top:0}
+@media(min-width:1001px){body.compact{--side:76px}.compact aside{padding:0 10px}.compact .brand{padding:0;justify-content:center}.compact aside .text,.compact .group,.compact .sidetail{display:none}.compact .nav{justify-content:center;padding:14px}}
+@media(max-width:1320px){:root{--gap:16px;--side:192px}main{padding:22px}header{padding:0 22px}.box{padding:17px}.spark{width:25%;height:29px;right:10px}.wide{grid-template-columns:minmax(0,1.8fr) minmax(286px,1fr)}td,th{padding-inline:10px}.nav{padding:10px 13px}aside{padding-inline:12px}.heading{padding:16px 17px}.brand{font-size:17px}.stat .tiny{font-size:11px}}
+@media(max-width:1120px){.spark{display:none}.box{padding:15px}.grid.three.cardlist{grid-template-columns:1fr 1fr}.wide{grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr)}}
+@media(max-width:1000px){#shell{margin:0}aside{display:none;width:227px}.open aside{display:flex}.open #shade{display:block;position:fixed;inset:0;background:#152d4b66;z-index:4}.head{gap:12px}main{padding:17px}.four{gap:10px}header{padding:0 16px}.heading{padding:15px}.val{font-size:22px}}
+@media(max-width:790px){.wide,.grid.three.cardlist{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.spark{display:block}.desk{display:none!important}.phone{display:flex}header{height:54px;padding:0 12px}.head{margin-bottom:14px}.head h1{font-size:21px}.head .tools{gap:5px}main{padding:16px 13px 100px}#mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -1px 12px #15325c0a;z-index:3;padding:5px 4px max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line);justify-content:space-around}#mobile button{flex-direction:column;font-size:11px;padding:4px;gap:2px;width:18%;color:var(--mut)}#mobile .on{color:var(--blue);font-weight:600}#toast{bottom:86px}.tabs button{padding:5px 10px}.tabs{gap:0}.box,.panel{border-radius:12px}.stat{padding:13px}.stat .tile{width:26px;height:26px}.stat .label{gap:5px;font-size:12px}.val{font-size:21px;margin:7px 0}.dtop,.dbot,.dmid{padding:15px}.tools button{padding-inline:10px}.toolbar{padding:13px}.grid.cardlist{grid-template-columns:1fr}.grid{gap:12px}.dmid .grid{gap:11px}.search{flex:1}.search input{width:100%}.tools .btn,.tools .primary{min-height:34px}.legend{gap:8px;font-size:11px}.legend i{margin-right:3px}.dmid .four{grid-template-columns:1fr 1fr}.heroactions{width:100%;justify-content:space-between}.linebox input{padding:8px 5px}.field{font-size:12px}.toolbar .tabs{width:100%}}
+@media(max-width:550px){.spark{display:none}.stat .tiny{font-size:11px}.head .tabs button{font-size:12px;padding-inline:8px}.val{font-size:clamp(16px,5.2vw,22px)}.stat{padding:12px}.heading h2,h2{font-size:15px}.profile{width:29px;height:29px}.three:not(.linebox .three){grid-template-columns:1fr}.grid.cardlist{grid-template-columns:minmax(0,1fr)}.dmid .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.dmid .field input,.dmid .field select{padding-inline:6px}.box .heading{gap:4px}.toolbar select{max-width:145px}.dbot{gap:5px}.dbot button{padding-inline:10px}}
+@media(max-width:550px){#main .wide:last-child table th:nth-child(3),#main .wide:last-child table td:nth-child(3),#main .wide:last-child table th:nth-child(6),#main .wide:last-child table td:nth-child(6){display:none}#main .wide:last-child table td,#main .wide:last-child table th{font-size:12px;padding-inline:8px}}
+@media print{header,aside,#mobile,.tools,.tabs,.btn,.primary,.dtop button,.dbot,#toast,.toolbar{display:none!important}#shell{margin:0}body:has(dialog[open]) #shell{display:none}body:has(dialog[open]),dialog,.dmid,.scroll,dialog>form{overflow:visible!important;height:auto;width:100%;display:block;position:static;box-shadow:none}dialog:not([open]){display:none!important}dialog::backdrop{background:white}main{padding:0}.box,.panel{break-inside:avoid}}
+.inset{padding:0 20px 18px}.ledgerBand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-radius:10px;background:linear-gradient(105deg,#eaf3ff,#f4f9ff)}.ledgerBand .val{margin:3px 0 0;color:#1c54b1}.ledgerBand small{color:#57759e}.wrapCell{min-width:160px;max-width:260px;white-space:normal;overflow-wrap:anywhere}.wrapCell.long{min-width:245px;max-width:610px}.stack>.info{font-size:13px}.nav{padding-block:9px}.group{padding-top:12px}.sidetail{padding-top:14px}.dmid .field{margin:3px 0}.dbot button{font-size:13px}.dmid h3{margin-top:15px}@media(max-width:700px){.inset{padding:0 13px 16px}.ledgerBand{padding:12px}.ledgerBand button{font-size:12px}.wrapCell.long{max-width:250px}.dmid .btn,.dbot .btn{padding:7px}.head h1{white-space:nowrap}}@media print{body:has(dialog[open]) #shell,body:has(dialog[open]) .dbot{display:none!important}dialog[open]{width:100%;position:static}dialog::backdrop{display:none}.dmid,.dtop{padding:12px}dialog table{white-space:normal}}
+.quick{min-height:54px;justify-content:flex-start;padding-left:17px;color:#245abb;background:#f4f8ff;border:none}.inset{padding:0 20px 16px}.tag{max-width:100%}.dmid input[type=checkbox]{flex-shrink:0}.nav{padding-block:8px}.group{padding-top:10px}.sidetail{padding-top:12px}.dmid .info label{font-size:14px;color:#1658b8}#main .stack .box{overflow-wrap:anywhere}@media(max-width:700px){.quick{padding:8px}.tools{max-width:100%}.dbot{gap:4px}.nav{padding-block:9px}}
+.tqbar{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:13px;padding:10px 24px;background:#eaf3ff;border-bottom:1px solid #deebfc;color:#4b6588}.tqbar.waiting{background:#fff5df;color:#85520a;border-color:#ffe4aa}.tqbar button,#syncPopup button{cursor:pointer;border-radius:8px;padding:7px 13px;font:inherit;border:1px solid #d5e3f2;color:#155bc4;background:white}#syncInfo{padding:3px 0;margin-right:14px;border:0;color:#155bc4;background:transparent;font-weight:650}#syncNote{word-break:break-word;font-size:12px}#pushNow,#sqSync{color:white;background:#1964dd;border:0;white-space:nowrap}#syncPopup{border:0;padding:0;border-radius:18px;max-width:92vw;width:500px;max-height:85vh;height:auto;overflow:auto;color:#193557;margin:auto;font:14px/1.65 "Microsoft YaHei",sans-serif}#syncPopup::backdrop{background:#0c264c66}.tqin{padding:24px}.tqin p{margin:12px 0}#sqClose{float:right}.sqBtns{display:flex;gap:8px;flex-wrap:wrap}#sqItems{max-height:30vh;overflow:auto;color:#3e6087;overflow-wrap:anywhere}#sqOffline{color:#718098}#syncPopup h2{margin-top:0}.tqin>p:last-child{font-size:12px;color:#526995}main>.tqbar{border-radius:12px;padding:12px}@media(max-width:650px){.tqbar{padding:9px 13px;gap:6px}.tqbar button{padding:8px 10px}#syncNote{display:block;font-size:11px}}@media print{#localBar,#syncPopup{display:none!important}}
+</style></head>
+<body><aside id="side"></aside><div id="shade" onclick="menu()"></div><div id="shell"><header id="top"></header><div id="localBar"></div><main id="main"></main></div><nav id="mobile"></nav><dialog id="syncPopup"></dialog><dialog id="modal"></dialog><div id="toast" role="status"></div><input id="file" type="file" accept=".json" hidden onchange="restore(this)">
+<script type="application/json" id="snapshot">{"date":"2026-12-31","version":0,"published_at":"2026-12-31 18:18:19","published_by":"管理员","db":{"schema":2,"book":"TQ-TEAM","schemaTeam":1,"drafts":[],"counts":[],"opened":"","routeRule":"容量","documents":{},"invoices":{},"offsets":{},"prices":[],"approvals":[],"history":[],"notes":{},"resolutions":{},"products":[{"id":"p1","name":"360ml 瓶装水","spec":"360ml × 24瓶","u":"箱","n":24,"vol":8.64,"price":26,"water":16,"pack":3.12,"other":0,"min":0},{"id":"p2","name":"15L 桶装水","spec":"15L × 1桶","u":"桶","n":1,"vol":15,"price":24,"water":8,"pack":0.285,"other":0.046153846153846156,"min":0}],"customers":[],"events":[],"audit":[]}}</script><script>
+'use strict'
+const icons={"LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","UsersRound":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","ShoppingCart":"<circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Warehouse":"<path d=\"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11\"/><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z\"/><path d=\"M6 13h12\"/><path d=\"M6 17h12\"/>","HandCoins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","WalletCards":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2\"/><path d=\"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TruckElectric":"<path d=\"M14 19V7a2 2 0 0 0-2-2H9\"/><path d=\"M15 19H9\"/><path d=\"M19 19h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14\"/><path d=\"M2 13v5a1 1 0 0 0 1 1h2\"/><path d=\"M4 3 2.15 5.15a.495.495 0 0 0 .35.86h2.15a.47.47 0 0 1 .35.86L3 9.02\"/><circle cx=\"17\" cy=\"19\" r=\"2\"/><circle cx=\"7\" cy=\"19\" r=\"2\"/>","Percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","CreditCard":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","CircleDollarSign":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","CloudOff":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","BriefcaseBusiness":"<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","PackageOpen":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","PackagePlus":"<path d=\"M12 22V12\"/><path d=\"M16 17h6\"/><path d=\"M19 14v6\"/><path d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","NotebookText":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9.5 8h5\"/><path d=\"M9.5 12H16\"/><path d=\"M9.5 16H14\"/>","ArrowDownToLine":"<path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","Calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","ArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","Tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","AlertTriangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","PackageMinus":"<path d=\"M12 22V12\"/><path d=\"M16 17h6\"/><path d=\"M21 13V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","Minus":"<path d=\"M5 12h14\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","ClipboardPen":"<path d=\"M16 4h2a2 2 0 0 1 2 2v2\"/><path d=\"M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/><path d=\"M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","CircleArrowRight":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m12 16 4-4-4-4\"/><path d=\"M8 12h8\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","BadgeDollarSign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","ChartColumn":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","ChartPie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","Waves":"<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>","HandHeart":"<path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"/><path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\"/><path d=\"m2 15 6 6\"/><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\"/>"}
+const round=x=>Math.round((x+1e-9)*100)/100, sum=(a,f)=>round(a.reduce((v,o)=>v+f(o),0)),id=()=>crypto.randomUUID(),wh=['东莞仓','深圳仓','水厂直发'],unitlist=['箱','桶','瓶','件','套','包'],types={hold:'二批存放',use:'非销售领用',swap:'水厂换货',offer:'供养发货',sale:'销售发货',factory:'水厂订货',buy:'采购入库',move:'仓库调拨',loss:'报损出库',cash:'客户回款',pay:'支付货款',fee:'经营支出',back:'整单退货',adjust:'盘点调整',freight:'运费结算'}
+const iso=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-'),now=()=>iso(new Date()),addDay=(s,n)=>{let d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)}
+const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+function base(){return {schema:2,book:'TQ-TEAM',schemaTeam:1,drafts:[],counts:[],opened:'',routeRule:'容量',documents:{},invoices:{},offsets:{},prices:[],approvals:[],history:[],notes:{},resolutions:{},products:[
+{id:'p1',name:'360ml 瓶装水',spec:'360ml × 24瓶',u:'箱',n:24,vol:8.64,price:26,water:16,pack:3.12,other:0,min:0},
+{id:'p2',name:'15L 桶装水',spec:'15L × 1桶',u:'桶',n:1,vol:15,price:24,water:8,pack:.285,other:600/13000,min:0}],customers:[],events:[],audit:[]}}
+const std=p=>p.water+p.pack+p.other,prod=(d,k)=>d.products.find(p=>p.id===k),cust=(d,k)=>d.customers.find(p=>p.id===k)
+function ledger(d){
+ let stocks={},rows=[],by={},expenses=[],sales=[],buys=[],balances={}
+ for(let s of [0,1])for(let p of d.products)stocks[s+p.id]={q:0,v:0,src:s,p:p.id}
+ const sorted=[...d.events].filter(e=>!e.void).slice().sort((a,b)=>a.date.localeCompare(b.date))
+ for(let ev of sorted){
+ const e={...ev},s=e.src,t=e.type,P=e.p&&prod(d,e.p),old=by[e.ref],a=stocks[s+e.p]
+ check(!by[e.id]&&types[t]&&/^\d{4}-\d\d-\d\d$/.test(e.date),'单据无效或重复')
+ const inc=(x,q,v)=>{x.q+=q;x.v=round(x.v+v)}
+ function out(x,q){check(x&&x.q>=q,e.date+' '+wh[s]+' · '+prod(d,x.p).name+' 库存不足，可用 '+x.q+prod(d,x.p).u+'，需要 '+q);let v=q===x.q?x.v:round(x.v*q/x.q);inc(x,-q,-v);return v}
+ function take(k,p,q){let f=by[k];check(f?.type==='factory'&&f.p===p,'水厂订货单不存在或早于订货日期');check(f.left>=q,'水厂待提额度不足，仅余 '+f.left+prod(d,p).u);f.left-=q;return round(q*f.unit)}
+ if(t==='buy'||t==='factory'){
+ if(t==='factory'){e.left=e.q-(e.initialDraw||0);e.exchange=0;e.unknown=e.paid===null&&!d.offsets[e.id];if(d.offsets[e.id])e.paid=d.offsets[e.id].paid}
+ e.drawn=e.batchRef?take(e.batchRef,e.p,e.q):0;e.total=round(e.unit*e.q+(e.freight||0));e.value=round(e.total+e.drawn);e.due=e.opening||e.unknown?0:round(e.total-e.paid);check(e.due>=0,'付款超过采购金额');if(t==='buy')inc(a,e.q,e.value);buys.push(e)
+ }else if(t==='swap'){
+ let f=by[e.ref],g=by[e.target];check(f?.type==='factory'&&g?.type==='factory'&&f.p!==g.p&&f.supplier===g.supplier&&f.left>=e.q&&round(e.q*f.unit)===round(e.received*g.unit),'换货超出待提数量或水款不等值');f.left-=e.q;g.left+=e.received;f.exchange-=e.q;g.exchange+=e.received
+ }else if(t==='move'){e.cost=out(a,e.q);inc(stocks[(1-s)+e.p],e.q,e.cost);e.exp=e.freight}
+ else if(t==='loss'){e.exp=out(a,e.q)}
+ else if(t==='adjust'){e.delta=e.q-a.q;check(e.delta!==0,'盘点与账面数量相同，无需调整');if(e.delta<0)e.exp=out(a,-e.delta);else{let v=round(e.delta*e.unit);inc(a,e.delta,v);e.exp=-v}}
+ else if(t==='sale'||t==='offer'||t==='use'||t==='hold'){ 
+ check((cust(d,e.c)||t==='use')&&e.lines.length&&(wh[s]||e.archive),'请选择客户和商品')
+ e.lines=e.lines.map(l=>{let q=l.q+l.gift;check(q>0&&Number.isInteger(q)&&prod(d,l.p),'请输入商品数量或赠送数量');let water=s===2&&l.pre?take(l.pre,l.p,q):0;return {...l,val:s===2||e.archive?round(water+round(q*l.cost)):out(stocks[s+l.p],q)}})
+ if(t==='hold'){e.cost=sum(e.lines,l=>l.val)}else if(t==='offer'||t==='use'){
+ check(e.lines.every(l=>l.price===0&&l.gift===0)&&!e.paid&&!e.ship&&!e.off,'供养单不可收款，请检查金额')
+ e.total=e.due=0;e.cost=sum(e.lines,l=>l.val);e.exp=round(e.cost+e.freight+e.other)
+ }else{
+ e.goods=round(sum(e.lines,l=>l.q*l.price)-e.off);check(e.goods>=0,'优惠不能超过商品金额')
+ e.total=round(e.goods+e.ship);e.due=round(e.total-e.paid);check(e.due>=0,'收款超过应收金额，请核对');e.cost=sum(e.lines,l=>l.val);e.gp=round(e.total-e.cost-e.freight-e.other);sales.push(e)}
+ }else if(t==='cash'||t==='pay'){
+ check(old&&(t==='cash'?old.type==='sale':['buy','factory'].includes(old.type))&&!old.returned,'原单不存在、已退货或日期早于原单');check(old.due>=e.amount,'金额超过原单剩余款项');old.due=round(old.due-e.amount);e.c=old.c;e.supplier=old.supplier
+ }else if(t==='fee'){e.exp=e.amount}
+ else if(t==='freight'){
+ check(old&&['sale','offer','use'].includes(old.type)&&old.pending&&!old.returned,'缺少待结算的原发货单');old.pending=false;if(old.type!=='sale')old.exp=round(old.cost+e.amount+old.other);else old.gp=round(old.gp+old.freight-e.amount);old.freight=e.amount;e.c=old.c
+ }else if(t==='back'){
+ check(old&&old.type==='sale'&&!old.returned&&!old.pending,'请先结算运费，或检查是否重复退货')
+ old.returned=true;e.refund=round(old.total-old.due);old.due=0;e.c=old.c;e.total=-old.total;e.cost=-old.cost;e.gp=round(e.total-e.cost-e.freight);e.ship=-old.ship;e.src=old.src;e.lines=old.lines.map(l=>({...l,q:-l.q,gift:-l.gift,val:-l.val}))
+ if(old.src===3)throw Error('首批历史退货请通过仓库盘点和原始单据核实');if(old.src===2)for(let l of old.lines)if(l.pre)by[l.pre].left+=l.q+l.gift
+ if(old.src!==2)for(let l of old.lines)inc(stocks[old.src+l.p],l.q+l.gift,l.val)
+ sales.push(e)
+ }
+ for(let z of ['total','cost','gp','exp','due','amount'])if(z in e)check(Number.isFinite(e[z]),'单据金额有误')
+ if(e.exp!==undefined)expenses.push(e)
+ rows.push(e);by[e.id]=e
+ }
+ return {stocks,offers:rows.filter(e=>e.type==='offer').reverse(),uses:rows.filter(e=>e.type==='use').reverse(),rows:rows.reverse(),by,sales:sales.reverse(),buys:buys.reverse(),expenses}
+}
+function report(l,from,to,c){
+ let inside=r=>r.date>=from&&r.date<=to&&(!c||r.c===c),sales=l.sales.filter(inside),amount=sum(sales,e=>e.total),gp=sum(sales,e=>e.gp),cost=sum(sales,e=>e.cost),freight=sum(sales,e=>e.freight),exp=sum(l.expenses.filter(inside),e=>e.exp),paid=sum(l.rows.filter(inside),e=>e.type==='cash'?e.amount:e.type==='sale'?e.paid:e.type==='back'?-e.refund:0),dues=l.sales.filter(e=>e.due>0&&(!c||e.c===c))
+ let offers=l.offers.filter(inside),offerCost=sum(offers,e=>e.exp)
+ return {offers,offerCost,sales,amount,gp,cost,freight,exp,paid,dues,due:sum(dues,e=>e.due),ap:sum(l.buys,e=>e.due),profit:round(gp-exp),pending:[...sales,...offers,...l.uses.filter(inside)].filter(e=>e.pending).length,net:sum(sales,e=>sum(e.lines,a=>a.q+a.gift)),ship:sum(sales,e=>e.ship),other:sum(sales,e=>e.other||0)}
+}
+
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=(n,k=2)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k}),money=n=>(n<0?'−':'')+'¥'+num(Math.abs(n)),pct=(n,d)=>d>0?num(n/d*100,2)+'%':'—',ic=(k,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'
+const btn=(a,b,k='',cl='btn')=>'<button type="button" class="'+cl+'" onclick="'+esc(b)+'">'+(k?ic(k,cl.includes('mini')?15:17):'')+a+'</button>',icon=(k,act,title)=>'<button type="button" title="'+title+'" aria-label="'+title+'" class="icon" onclick="'+esc(act)+'">'+ic(k)+'</button>',link=(a,b)=>btn(a+ic('ChevronRight',14),b,'','link'),badge=(s,cl='')=>'<span class="tag '+cl+'">'+s+'</span>',tile=(k,cl='')=>'<span class="tile '+cl+'">'+ic(k,18)+'</span>',row=(x,y,cl='')=>'<div class="between '+cl+'"><span>'+x+'</span><span>'+y+'</span></div>',info=(s,c='')=>'<div class="info '+c+'">'+s+'</div>',terms=a=>'<div class="terms">'+a.map(([x,y])=>'<div><small>'+x+'</small><b>'+y+'</b></div>').join('')+'</div>',grid=(a,c='')=>'<div class="grid '+c+'">'+a.join('')+'</div>',box=(s,cl='')=>'<section class="box '+cl+'">'+s+'</section>',panel=s=>'<section class="panel">'+s+'</section>',heading=(a,b='')=>'<div class="heading"><h2>'+a+'</h2>'+b+'</div>',empty=(t='暂无记录')=>'<div class="empty">'+t+'</div>'
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([act,...cells])=>'<tr '+(act?'onclick="'+esc(act)+'"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(rows.length?'':empty('暂无匹配记录'))
+const ro=true,storage=true,snap=JSON.parse(document.getElementById('snapshot').textContent);let me,rev=0,team,db=base(),L=ledger(db),page='home',focusOffer='',period='本月',from='',to='',q='',filter='',sub='',tab='月度',toastTimer,formKind='',ref='',editLines=[],plotPoints=[],busy=false
+const today=()=>ro?snap.date:now(),C=k=>esc(cust(db,k)?.name||'—'),P=k=>esc(prod(db,k)?.name||'—'),nameOf=e=>e.c?C(e.c):esc(e.supplier||e.kind||e.note||'—'),seq=e=>String(db.events.findIndex(a=>a.id===e.id)+1).padStart(4,'0'),code=e=>e.second?'B2-'+e.id.slice(-8):e.archive?'SC-'+e.id.slice(1).padStart(2,'0'):e.date.replaceAll('-','').slice(2)+'-'+seq(e),route=(k,x='')=>"go('"+k+"','"+x+"')",detail=e=>"detailView('"+e.id+"')",action=(k,r='')=>"openForm('"+k+"','"+r+"')",addBtn=(s,k,r='')=>ro?'':btn(s,action(k,r),'Plus','primary'),navs={home:['经营总览','LayoutDashboard'],verify:['启账与盘点','ClipboardCheck'],dispatch:['仓管交接','ClipboardList'],sales:['销售发货','Truck'],offer:['供养记录','HandHeart'],customers:['客户台账','UsersRound'],products:['商品与定价','Package'],stock:['仓库库存','Warehouse'],buy:['采购入库','ShoppingCart'],bills:['采购与票据','ReceiptText'],loads:['拼车运费','TruckElectric'],cash:['收支管理','Wallet'],report:['经营分析','ChartNoAxesCombined'],quote:['报价测算','Calculator'],settings:['共享与设置','Settings']}
+function periodSet(key){period=key;let d=today(),m=+d.slice(5,7),y=d.slice(0,4);to=d;from=key==='今日'?d:key==='本月'?d.slice(0,8)+'01':key==='本季'?y+'-'+('0'+(Math.floor((m-1)/3)*3+1)).slice(-2)+'-01':key==='本年'?y+'-01-01':[d,...db.history.map(h=>h.date),...db.events.map(e=>e.date)].sort()[0]}
+function tabs(items,on,fn){return '<div class="tabs">'+items.map(k=>btn(k,fn+"('"+k+"')",'',k===on?'active':'')).join('')+'</div>'}
+function rangeTabs(){return tabs(['本月','本季','本年','累计','自定义'],period,'periodClick')}
+function periodClick(k){if(k==='自定义')return openForm('range');periodSet(k);render()}
+function go(k,x=''){page=k;focusOffer='';q='';filter=x;sub='';$('modal').close();document.body.classList.remove('open');render();window.scrollTo(0,0)}
+function menu(){document.body.classList.toggle(innerWidth>1000?'compact':'open');setTimeout(draw,20)}
+function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;toastTimer=setTimeout(()=>$('toast').textContent='',3000)}
+function head(s,tools='',tip='',extra=''){return '<div class="head"><div><h1>'+s+'</h1>'+(tip?'<div class="sub">'+tip+'</div>':'')+'</div><div class="tools '+extra+'">'+tools+'</div></div>'}
+const logo='<svg width="37" height="43" viewBox="0 0 40 46"><defs><linearGradient id="drop" x2="0.9" y2="1"><stop stop-color="#25bdf0"/><stop offset="1" stop-color="#2054e3"/></linearGradient></defs><path fill="url(#drop)" d="M20 1C15 8 2 19 2 28a18 17 0 0036 0C38 19 25 8 20 1Z"/><path d="M3 28Q10 20 20 26T38 24C30 41 13 22 3 31Z" fill="white"/><path d="M5 34Q10 29 19 33T36 31Q30 40 19 35T5 34" fill="#8ce2ff"/></svg>'
+function render(){
+ let m=report(L,from,to),count=db.drafts.length+db.counts.length+m.dues.length+L.rows.filter(e=>e.pending).length
+ $('side').innerHTML='<div class="brand">'+logo+'<div class="text">证道天泉<small>ZHENGDAO WATER</small></div></div>'+Object.entries(navs).map(([key,[t,k]])=>({home:'',sales:'业务管理',cash:'财务与分析',settings:'系统'}[key]?'<div class="group">'+({sales:'业务管理',cash:'财务与分析',settings:'系统'}[key])+'</div>':'')+btn('<span class="text">'+t+'</span>',route(key),k,'nav '+(page===key?'active':''))).join('')+'<div class="sidetail"><div class="sidebox"><b class="blue">'+(ro?'只读快照':'正式账套')+'</b><p>'+(ro?snap.date:'本机暂存 · 手动同步')+'</p>'+link(ro?'查看说明':'账套管理',route('settings'))+'<svg viewBox="0 0 180 80" class="art"><path d="M0 80 Q100 68 180 4V80" fill="#d6e7ff"/><path d="M0 80 Q100 35 180 48V80" fill="#c4dcff" opacity=".72"/><path d="M70 80 Q149 72 180 30V80" fill="#9bc6ff" opacity=".45"/></svg></div><div class="foot between">经营管理系统 '+badge('V2.1','gray')+'</div></div>'
+ $('top').innerHTML='<div class="flex">'+icon('PanelLeft','menu()','展开或折叠菜单')+'<span class="desk">经营管理</span><span class="desk">'+ic('ChevronRight',14)+'</span><b class="desk">'+navs[page][0]+'</b><b class="phone">证道天泉</b></div><div class="flex">'+btn('<i class="dot"></i>'+(ro?'只读快照':'共享账套'),route('settings'),'','tag '+(ro?'amber':'green'))+'<span class="desk">'+icon('CircleHelp','help()','使用帮助')+'</span>'+btn(ic('Bell',19),'tasks()','',count?'icon notify':'icon')+'<div class="sep desk"></div>'+btn('<span class="avatar profile">'+esc(me.name[0])+'</span><span class="desk">'+esc(me.name)+'</span>',route('settings'),'','icon')+'</div>'
+ $('mobile').innerHTML=['home','sales','customers','stock','report'].map((k,i)=>btn(['首页','发货','客户','库存','分析'][i],route(k),navs[k][1],page===k?'on':'')).join('')
+ $('main').innerHTML=(!storage?info('浏览器已禁止本地存储，当前修改无法持久保存。请启用本地存储或先导出备份。','note'):'')+({home:dashboard,verify:openPage,dispatch:dispatchPage,bills:billsPage,loads:loadsPage,sales:salesPage,offer:offerPage,customers:customersPage,products:productsPage,stock:stockPage,buy:buyPage,cash:cashPage,report:reports,quote:quotePage,settings:settings}[page])(m)
+ hookTruck();if($('list'))list();if(page==='quote')quoteCalc();draw()
+}
+function linePath(pts){return pts.map(([x,y],i)=>{if(!i)return 'M'+x+' '+y;let [a,b]=pts[i-1],h=(x+a)/2;return 'C'+h+' '+b+' '+h+' '+y+' '+x+' '+y}).join(' ')}
+const colors=['#316ff5','#11b69e','#8663eb','#fa962e']
+function spark(a,i){let lo=Math.min(...a),hi=Math.max(...a),d=linePath(a.map((v,j)=>[j*96/Math.max(1,a.length-1),30-25*(v-lo)/(hi-lo||1)]));return '<svg class="spark" viewBox="0 0 96 36" preserveAspectRatio="none"><defs><linearGradient id="sparkG'+i+'" x2="0" y2="1"><stop stop-color="'+colors[i]+'" stop-opacity=".22"/><stop offset="1" stop-color="'+colors[i]+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+'L96 36H0Z" fill="url(#sparkG'+i+')"/><path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-width="2"/></svg>'}
+function stat(t,v,k,i,footer='',a=null){return box('<div class="label">'+tile(k,['','teal','purple','orange'][i])+t+'</div><div class="val">'+String(v).replace('¥','<i>¥</i>')+'</div><div class="tiny mut">'+footer+'</div>'+(a&&a.length>1?spark(a,i):''),'stat')}
+function buckets(n=13){let days=Math.round((Date.parse(to)-Date.parse(from))/86400000)+1,b=Math.min(n,days),a=[];for(let i=0;i<b;i++){let start=addDay(from,Math.floor(i*days/b)),end=addDay(from,Math.floor((i+1)*days/b)-1);a.push({start,end,...report(L,start,end)})}return a}
+function dashboard(m){
+ let series=buckets(12),pending=L.rows.filter(e=>e.pending).length,qty=Object.values(L.stocks).filter(s=>ready(s.src,s.p)&&s.q<=prod(db,s.p).min).length
+ const trend=box(heading('销售与毛利趋势','<div class="legend flex"><span><i class="dot" style="color:#316ff5"></i>销售额</span><span><i class="dot" style="color:#11b69e"></i>订单毛利</span></div>')+'<div class="plot" id="plot"></div>')
+ let stocks=warehouseOverview()
+ return head('经营总览',rangeTabs()+addBtn('新增发货','sale'),from.replaceAll('-','.')+' — '+to.replaceAll('-','.')+(m.pending?'　· '+m.pending+' 笔运费暂估':''),'heroactions')+'<div class="stack">'+ledgerNote()+
+ grid([stat('销售额（含运费）',money(m.amount),'Wallet',0,'含运费 · '+m.sales.filter(e=>e.type==='sale').length+' 笔',series.map(o=>o.amount)),stat('已入账订单毛利',money(m.gp),'TrendingUp',1,'毛利率 <b class="green">'+pct(m.gp,m.amount)+'</b>',series.map(o=>o.gp)),stat('已核实收款',money(m.paid),'HandCoins',2,'含跨期回款',series.map(o=>o.paid)),stat('已确认应收余额',money(m.due),'Clock3',3,'待收款 <b class="amber">'+m.dues.length+'</b> 笔',series.map(o=>round(report(L,'',o.end).amount-report(L,'',o.end).paid)))],'four')+
+ (m.sales.length<3?grid([startOverview(),stocks],'wide'):grid([trend,stocks],'wide'))+grid([panel(heading('最近销售发货',link('全部销售',route('sales')))+saleTable(m.sales.slice(0,6),true)),panel(heading('待办事项',link('查看详情','tasks()'))+'<div style="padding:0 21px 12px">'+todo('仓管交接',db.drafts.length+db.counts.length,'ClipboardCheck','orange',route('dispatch'))+todo('待收货款',m.dues.length,'WalletCards','orange',route('sales','待收款'))+todo('运费待结算',pending,'Truck','','tasks()')+todo('采购待付款',L.buys.filter(e=>e.due>0).length,'ReceiptText','purple',route('buy','待付款'))+todo('库存预警',qty,'Package','teal',route('stock'))+'</div>')],'wide')+'</div>'
+}
+function todo(t,n,k,c,a){return btn(tile(k,c)+'<b class="grow">'+t+'</b><strong>'+n+'</strong>'+ic('ChevronRight',16),a,'','todo')}
+function draw(){
+ let el=$('plot');if(!el)return
+ let W=el.clientWidth,H=innerWidth<560?205:236,arr=buckets(innerWidth<600?10:16),vals=arr.flatMap(a=>[a.amount,a.gp]),mx=Math.max(...vals,1),mn=Math.min(...vals,0),base=10**Math.floor(Math.log10((mx-mn)/4)),step=Math.ceil((mx-mn)/4/base)*base,hi=Math.ceil(mx/step)*step,lo=Math.floor(mn/step)*step,bt=H-30,lf=50,rt=W-18
+ const Y=v=>bt-(v-lo)*(bt-10)/(hi-lo),X=i=>arr.length===1?(lf+rt)/2:lf+(rt-lf)*i/(arr.length-1)
+ let svg='<svg width="'+W+'" height="'+H+'" font-size="11" fill="#8999af">'
+ for(let v=lo;v<=hi+step*.01;v+=step)svg+='<path d="M'+lf+' '+Y(v)+'H'+rt+'" stroke="#e3eaf3" stroke-dasharray="4 4"/><text text-anchor="end" x="'+(lf-9)+'" y="'+(Y(v)+4)+'">'+(Math.abs(v)>=100000?num(v/10000,1)+'万':num(v,step<1?2:0))+'</text>'
+ ;['amount','gp'].forEach((key,j)=>{let pts=arr.map((a,i)=>[X(i),Y(a[key])]),path=linePath(pts);svg+='<defs><linearGradient id="area'+j+'" x2="0" y2="1"><stop stop-color="'+colors[j]+'" stop-opacity=".18"/><stop offset="1" stop-color="'+colors[j]+'" stop-opacity=".01"/></linearGradient></defs><path fill="url(#area'+j+')" d="'+path+'L'+X(arr.length-1)+' '+Y(0)+'H'+X(0)+'Z"/><path d="'+path+'" stroke-width="2.6" fill="none" stroke="'+colors[j]+'"/>';if(arr.length===1)svg+='<circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="4" fill="'+colors[j]+'"/>'})
+ let skip=Math.ceil(arr.length/(W<480?4:8))
+ arr.forEach((a,i)=>{if(i%skip===0||i===arr.length-1&&skip===1)svg+='<text x="'+X(i)+'" y="'+(H-5)+'" text-anchor="middle">'+a.start.slice(5).replace('-','/')+'</text>'})
+ el.innerHTML=svg+'<path id="cursor" stroke="#97afce" stroke-dasharray="3 3"/></svg><div class="hint" hidden></div>'
+ el.onpointermove=el.onpointerdown=e=>{let i=Math.min(arr.length-1,Math.max(0,Math.round((e.clientX-el.getBoundingClientRect().left-lf)*(arr.length-1)/(rt-lf)))),a=arr[i],h=el.lastChild;h.hidden=false;h.style.left=Math.min(X(i)+6,W-161)+'px';h.innerHTML=a.start.slice(5)+' 至 '+a.end.slice(5)+'<br>销售额　'+money(a.amount)+'<br>毛　利　'+money(a.gp);$('cursor').setAttribute('d','M'+X(i)+' 5V'+bt)}
+ el.onpointerleave=()=>{el.lastChild.hidden=true;$('cursor').removeAttribute('d')}
+}
+window.addEventListener('resize',draw)
+
+const select=(k,opts,v='',attrs='')=>'<select id="'+k+'" name="'+k+'" '+attrs+'>'+opts.map(o=>{let [a,b]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(a)+'" '+(String(a)===String(v)?'selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select>'
+const toolbar=(hint,filters=[],sources=false,extra='')=>panel('<div class="toolbar"><div class="search">'+ic('Search',17)+'<input placeholder="'+hint+'" value="'+esc(q)+'" oninput="q=this.value;list()"></div>'+(filters.length?select('filter',[['','全部状态'],...filters],filter,'onchange="filter=this.value;list()"'):'')+(sources?select('sub',[['','全部来源'],...wh],sub,'onchange="sub=this.value;list()"'):'')+extra+'<span class="grow"></span>'+btn('导出 CSV','csv()','Download','btn mini')+'</div><div id="list"></div>')
+const statTag=e=>e.type==='back'||e.returned?badge('已退货','gray'):e.due>0?badge(e.due===e.total?'未收款':'部分收款','amber'):badge('已结清','green')
+function linesText(e){return e.lines.map(l=>P(l.p)+' × '+l.q+prod(db,l.p).u+(l.gift?'（赠 '+l.gift+'）':'')).join('<br>')}
+function saleTable(a,mini=false){return table(mini?['日期','客户','来源','销售额','毛利','收款状态']:['日期 / 单号','客户','发货来源','商品明细','销售额','配送运费','订单毛利','尚欠','状态'],a.map(e=>[detail(e),mini?e.date.slice(5):e.date+'<br><small>'+code(e)+'</small>','<b>'+C(e.c)+'</b>',sourceOf(e),...(mini?[]:[linesText(e)]),money(e.total),...(mini?[]:[money(e.freight)]),'<b class="'+(e.gp<0?'red':'green')+'">'+money(e.gp)+'</b>'+(e.pending?'<small class="amber"> 暂估</small>':''),...(mini?[]:[money(e.due||0)]),statTag(e)]))}
+function salesPage(){return head('销售发货',(ro?'':btn('新增供养',action('offer'),'HandHeart'))+addBtn('新增发货','sale'),'点击单据查看成本、补运费、登记收款或整单退货')+toolbar('搜索客户、商品、单号或日期',['待收款','已结清','待结算','已退货','亏损订单'],true)}
+function customersPage(){return head('客户台账',addBtn('新增客户','customer'),'共 '+db.customers.length+' 个往来对象 · 仅已核实销售列示收款和应收')+toolbar('名称、联系人、电话、地区',['有欠款','无已确认欠款'])}
+function factoryBox(){
+ let a=L.buys.filter(e=>e.type==='factory'&&e.left>0)
+ return a.length?'<div style="margin-bottom:18px">'+panel(heading('水厂待提',badge('独立于在仓库存'))+table(['水厂 / 单号','商品','预购数量','累计已提','换货净增减','账面待提','待提货值','应付余额'],a.map(e=>[detail(e),esc(e.supplier)+' · '+code(e),P(e.p),e.q+prod(db,e.p).u,e.q+e.exchange-e.left,e.exchange,'<b class="blue">'+e.left+prod(db,e.p).u+'</b>',money(e.unit*e.left),e.unknown?'付款待核':money(e.due)])))+'</div>':''
+}
+function buyPage(){return head('采购入库',(ro?'':btn('水厂换货','swapForm()','ArrowLeftRight'))+addBtn('水厂订货','factory')+addBtn('采购入库','buy'),'水厂订货只增加待提数量，不算仓库库存。入库或直发时选择对应订货单即可扣减。')+factoryBox()+prepaySummary()+swapList()+toolbar('供应商、商品、日期',['付款待核','待付款','已结清','期初结存'])}
+function cashPage(m){return head('收支管理',addBtn('登记支出','fee')+addBtn('登记付款','pay')+addBtn('登记收款','cash'),'收付款关联原单，已记录的运费无需再次登记')+'<div class="stack">'+grid([stat('已确认应收',money(m.due),'HandCoins',0,m.dues.length+' 笔待收'),stat('已确认采购待付',money(m.ap),'Wallet',3,'未核水款不计入'),stat('累计经营费用',money(sum(L.expenses,e=>e.exp)),'ReceiptText',2,'含调拨费与盘点损益')],'three')+toolbar('客户、供应商、日期或类别',['客户收款','采购付款','经营费用','供养支出','销售退货','配送运费'])+'</div>'}
+function stockPage(m){
+ let a=Object.values(L.stocks)
+ return head('仓库库存',(ro?'':btn('期初建仓','openingForm()','PackagePlus')+btn('非销售领用',action('use'),'PackageMinus'))+addBtn('调拨','move')+addBtn('报损','loss')+addBtn('盘点','adjust')+addBtn('入库','buy'),'两仓独立核算 · 水厂直发不进仓 · 调拨按已签收处理')+'<div class="stack">'+info('期初待盘点的品种仅列建账后的变动。先用「期初建仓」录入实盘结余，已包含在盘点内的货物请勿重复入库。','note')+grid([0,1].map(s=>box(heading('<span class="blue">'+ic('Warehouse',20)+'</span>　'+wh[s],'<small>已登记货值 '+money(sum(a.filter(x=>x.src===s),x=>x.v))+'</small>')+db.products.map(p=>{let z=L.stocks[s+p.id];if(!ready(s,p.id))return row(P(p.id)+'<br><small>已录变动 '+z.q+p.u+'</small>',badge('期初待盘点','amber'),'item');return row(esc(p.name)+(z.q<=p.min?' '+badge('库存偏低','amber'):'' )+'<br><small>均价 '+money(z.q?z.v/z.q:0)+' / '+p.u+'</small>','<b class="amount">'+num(z.q,0)+'</b> '+p.u,'item')}).join(''))))+
+ toolbar('搜索商品、客户、日期',['采购入库','销售发货','供养发货','非销售领用','仓库调拨','报损出库','盘点调整','整单退货'],false,select('sub',[['','全部仓库'],...wh.slice(0,2)],sub,'onchange="sub=this.value;list()"'))+'</div>'
+}
+function productsPage(){return head('商品与定价',addBtn('新增商品','product'),'直发默认采用基础成本，仓库发货采用出库时的分仓平均成本')+grid(db.products.map(p=>box('<div class="flex"><div class="logoP">'+ic(p.u==='桶'?'Droplets':'Package',33)+'</div><div class="grow"><h2>'+esc(p.name)+'</h2><small>'+esc(p.spec)+'　按'+p.u+'销售</small></div>'+(ro?'':icon('Pencil',action('product',p.id),'编辑商品'))+'</div>'+terms([['默认售价','<span class="blue amount">'+money(p.price)+'</span>'],['基础成本','<span class="amount">'+money(std(p))+'</span>'],['采购单价',money(p.water)],['包材成本','¥'+num(p.pack,4)],['摊销及其他','¥'+num(p.other,6)],['单仓预警线',p.min+p.u]])+row('直发基础毛利率',pct(p.price-std(p),p.price),'info')+btn('试算报价',"go('quote','"+p.id+"')",'Calculator','link'))),'cardlist')+info('价格为可编辑参考值。修改商品或客户价格仅影响之后录入的单据。已入仓商品的成本由实际采购单决定。')+pricePanel()}
+function list(){
+ let result='',match=(...a)=>a.join(' ').toLowerCase().includes(q.trim().toLowerCase()),hit=e=>match(e.date,nameOf(e),code(e),e.note,e.p?P(e.p):'',e.lines?linesText(e):'',types[e.type])
+ if(page==='offer')result=offerList(hit)
+ if(page==='sales')result=saleTable(L.sales.filter(e=>hit(e)&&(!sub||sub===sourceOf(e))&&(!filter||({'待收款':e.due>0,'已结清':!e.due&&!e.returned&&e.type==='sale','已退货':e.type==='back'||e.returned,'待结算':e.pending,'亏损订单':e.gp<0})[filter])))
+ if(page==='customers')result=table(['往来对象','类别','销售发货','无偿供养','累计销售','订单毛利','实收','已确认应收','最近发货'],db.customers.filter(c=>match(c.name,c.person,c.tel,c.addr,c.channel)).flatMap(c=>{let m=report(L,'','9999',c.id);if(filter&&!!m.due!==(filter==='有欠款'))return [];return [["customerView('"+c.id+"')",'<b>'+esc(c.name)+'</b><br><small>'+esc(c.person||c.addr)+'</small>',esc(c.channel),quantity(m.sales),quantity(m.offers),...(m.sales.length?[money(m.amount),money(m.gp)+(m.pending?' *':''),money(m.paid),'<b class="'+(m.due?'amber':'')+'">'+money(m.due)+'</b>']:['—','—','—','—']),[...m.sales,...m.offers].filter(e=>e.type!=='back').map(e=>e.date).sort().at(-1)||'—']]}))
+ if(page==='buy')result=table(['日期','供应商','去向','商品','数量','运杂费','本单金额','应付余额','状态'],L.buys.filter(e=>hit(e)&&(!filter||(e.unknown?'付款待核':e.opening?'期初结存':e.due?'待付款':'已结清')===filter)).map(e=>[detail(e),e.date,esc(e.supplier),e.type==='factory'?'水厂待提':sourceOf(e),P(e.p),e.q+prod(db,e.p).u,money(e.freight||0),money(e.total),e.unknown?'待核':money(e.due),badge(e.unknown?'付款待核':e.opening?'期初结存':e.due?'待付款':'已结清',e.due||e.unknown?'amber':'green')]))
+ if(page==='stock'){let a=[]
+ for(let e of L.rows.filter(hit)){
+ if(e.archive||!sourceOf(e)||e.src===2)continue
+ function add(s,k,n,v){if(sub&&wh[s]!==sub)return;a.push([detail(e),e.date,types[e.type],wh[s],P(k),'<b class="'+(n>0?'green':'amber')+'">'+(n>0?'+':'')+n+prod(db,k).u+'</b>',money(Math.abs(v)),nameOf(e)])}
+ if(e.lines)for(let l of e.lines)add(e.src,l.p,-l.q-l.gift,l.val)
+ else {add(e.src,e.p,e.type==='buy'?e.q:e.type==='adjust'?e.delta:-e.q,e.cost??e.value??e.total??e.exp);if(e.type==='move')add(1-e.src,e.p,e.q,e.cost)}
+ }
+ result=table(['日期','业务','仓库','商品','出入数量','货值','关联方 / 说明'],a.filter(r=>!filter||r[2]===filter))}
+ if(page==='cash'){
+ let a=[];for(let e of L.rows.filter(hit)){
+ let add=(k,v,n)=>{if(v&&(!filter||k===filter))a.push([detail(e),e.date,k,nameOf(e),n||code(L.by[e.ref]||e),'<b class="'+(v>0?'green':'amber')+'">'+(v>0?'+':'')+money(v)+'</b>',esc(e.note)])}
+ if(e.type==='cash'||e.type==='sale')add('客户收款',e.amount||e.paid)
+ if(e.type==='pay'||e.type==='buy'||e.type==='factory')add('采购付款',-(e.amount||e.paid))
+ if(e.type==='back')add('销售退货',-e.refund)
+ if(e.type==='sale'||e.type==='back'){add('配送运费',-e.freight,e.pending?'暂估运费':code(e));if(e.other)add('经营费用',-e.other,'订单其他支出')}
+ if(e.exp)add(e.type==='offer'?'供养支出':'经营费用',-e.exp,types[e.type]+(e.pending?'（暂估）':''))}
+ result=info('此处合并展示收付款与费用明细，含暂估运费、报损和盘点等非现金项目。')+table(['日期','分类','往来方 / 项目','关联单据','金额','备注'],a)}
+ $('list').innerHTML=result
+}
+function quantity(a){return db.products.map(p=>{let n=sum(a,e=>sum(e.lines.filter(l=>l.p===p.id),l=>l.q+l.gift));return n?n+p.u:''}).filter(Boolean).join(' / ')||'—'}
+function switchTab(k){tab=k;render()}
+function breakdown(m){
+ let source=wh.map((w,i)=>{let s=m.sales.filter(e=>e.src===i),a=sum(s,e=>e.total),gp=sum(s,e=>e.gp);return ['',w,quantity(s),money(a),money(gp),pct(gp,a)]})
+ let ranks=db.customers.map(c=>{let a=m.sales.filter(e=>e.c===c.id);return {c,gp:sum(a,e=>e.gp),a}}).filter(x=>x.a.length).sort((a,b)=>b.gp-a.gp).slice(0,5)
+ let mx=Math.max(1,...ranks.map(x=>Math.abs(x.gp)))
+ return grid([panel(heading('各发货来源表现','<small>按发货来源归集</small>')+table(['来源','净发货量','销售额','毛利','毛利率'],source)),box(heading('客户毛利前五',link('全部客户',"switchTab('客户')"))+(ranks.length?ranks.map(({c,gp})=>btn('<span style="min-width:90px;max-width:36%;text-overflow:ellipsis;overflow:hidden;text-align:left">'+esc(c.name)+'</span><span class="grow" style="background:#f1f5fb;height:8px;border-radius:4px"><i style="display:block;height:8px;border-radius:4px;background:'+(gp<0?'#ef886b':'#4d88f4')+';width:'+Math.abs(gp)*100/mx+'%"></i></span><b style="min-width:82px;text-align:right">'+money(gp)+'</b>',"customerView('"+c.id+"')",'','todo')).join(''):empty()))],'cardlist')
+}
+function reports(m){
+ let a=[],heads=['期间','销售额','商品成本','配送费','其他直接费用','订单毛利','毛利率','供养支出','其他经营费','已录经营结余','回款净额']
+ if(tab==='业务类型'){heads=['业务类型','数量','收入','货品成本','运费及其他','销售毛利','经营支出'];a=byType(m)}else if(tab==='客户'||tab==='商品'){
+ heads=[tab,'发货量','销售额','商品成本','毛利','毛利率']
+ if(tab==='客户')for(let c of db.customers){let t=report(L,from,to,c.id);if(t.sales.length)a.push(["customerView('"+c.id+"')",C(c.id),quantity(t.sales),money(t.amount),money(t.cost),money(t.gp),pct(t.gp,t.amount)])}
+ else for(let p of db.products){let lines=m.sales.flatMap(e=>e.lines).filter(x=>x.p===p.id),v=sum(lines,l=>l.q*l.price),z=sum(lines,l=>l.val);a.push(['',P(p.id),sum(lines,l=>l.q+l.gift)+p.u,money(v),money(z),money(v-z),pct(v-z,v)])}
+ }else{
+ let keys=new Set(L.rows.filter(e=>e.date>=from&&e.date<=to).map(e=>tab==='月度'?e.date.slice(0,7):tab==='季度'?e.date.slice(0,4)+' Q'+Math.ceil(+e.date.slice(5,7)/3):e.date.slice(0,4)))
+ for(let k of keys){let y=+k.slice(0,4),m0=k.includes('Q')?(+k.at(-1)-1)*3:k.length===7?+k.slice(-2)-1:0,s=iso(new Date(y,m0,1)),t=iso(new Date(y,m0+(tab==='月度'?1:tab==='季度'?3:12),0)),r=report(L,s<from?from:s,t>to?to:t)
+ a.push(['',k+(r.pending?' *':''),money(r.amount),money(r.cost),money(r.freight),money(r.other),money(r.gp),pct(r.gp,r.amount),money(r.offerCost),money(round(r.exp-r.offerCost)),money(r.profit),money(r.paid)])}}
+ return head('经营分析',rangeTabs(),from+' 至 '+to+'　'+(m.pending?'* 含 '+m.pending+' 笔暂估运费':''))+'<div class="stack">'+ledgerNote()+grid([stat('销售额',money(m.amount),'Wallet',0,'含运费 '+money(m.ship)),stat('订单毛利',money(m.gp),'TrendingUp',1,'毛利率 '+pct(m.gp,m.amount)),stat('经营费用',money(m.exp),'ReceiptText',3,'其中供养 '+money(m.offerCost)),stat('已录经营结余',money(m.profit),'ChartColumn',2,'基于已录费用估算')],'four')+panel(heading('收入与成本',btn('导出 CSV','csv()','Download','btn mini'))+'<div class="toolbar">'+tabs(['月度','季度','年度','客户','商品','业务类型'],tab,'switchTab')+'</div><div id="listR">'+table(heads,a)+'</div>')+info(tab==='商品'?'商品维度按行售价和成本统计，不含整单折扣、收取的运费和订单费用。赠品收入为零，成本照计。':'按顶部所选日期范围汇总。订单毛利 = 商品净收入 + 运费收入 − 出库成本 − 配送费 − 订单其他费用。供养支出单列，计入经营费用，不影响销售毛利。经营利润未扣除尚未录入的费用，不能视为净利润。')+breakdown(m)+'</div>'
+}
+function quotePage(){return head('报价测算',btn('生成报价单','quotePrint()','Printer'),'比较包邮、买赠和客户承担运费时的利润，不写入账本')+grid([box(heading('报价条件')+'<div id="quote" oninput="quoteCalc(event)">'+grid([field('商品',psel('qp',filter)),field('货源',srcsel(2,'qs')),nf('销售数量','qn',100,1),nf('赠送数量','qg',0,1),nf('报价 / 单位','qprice',prod(db,filter||'p1').price),nf('目标毛利率 %','qr',20),nf('向客户收运费','qin',0),nf('实际运费','qout',0),nf('其他费用','qo',0),nf('整单折扣','qoff',0)])+'</div>'),box(heading('测算结果')+'<div id="answer"></div>')],'cardlist')}
+function quoteCalc(evt){
+ let p=prod(db,$('qp').value),s=+$('qs').value,a=L.stocks[s+p.id],get=k=>+$('q'+k).value,n=get('n'),r=get('r')/100
+ if(evt?.target?.id==='qp')$('qprice').value=p.price
+ let v=(s===2?std(p):a.q?a.v/a.q:NaN),cost=v*(n+get('g'))+get('out')+get('o'),rev=get('price')*n+get('in')-get('off'),gp=rev-cost,unit=z=>money(Math.max(0,Math.ceil((z-get('in')+get('off'))*100/n)/100))
+ $('answer').innerHTML=!Number.isFinite(v)?info('该仓暂无库存，请选择其他货源。','note'):!n||r>=1||rev<0||$('quote').querySelector(':invalid')?info('请检查报价条件，目标毛利率应低于 100%。','note'):terms([['预计收入',money(rev)],['合计成本',money(cost)],['预计毛利','<span class="amount '+(gp<0?'red':'green')+'">'+money(gp)+'</span>'],['毛利率',pct(gp,rev)],['保本单价',unit(cost)],['目标售价 / '+p.u,unit(cost/(1-r))],['每'+p.u+'商品成本',money(v)],['保本运费上限',money(gp+get('out'))]])+info((gp<0?'本单预计亏损。':gp<rev*r?'低于目标毛利率。':'达到目标毛利率。')+(a&&n+get('g')>a.q?' 所选仓库库存不足。':''),gp<rev*r?'note':'')
+}
+function offerTable(a){
+ return table(['日期 / 单号','受供对象','发货来源','供养明细','商品成本','配送费','其他费用','供养支出'],a.map(e=>[detail(e),e.date+'<br><small>'+code(e)+'</small>','<b>'+C(e.c)+'</b>',sourceOf(e),linesText(e),money(e.cost),money(e.freight)+(e.pending?' '+badge('暂估','amber'):''),money(e.other),'<b>'+money(e.exp)+'</b>']))
+}
+function offerPage(){
+ return head('供养记录',rangeTabs()+addBtn('新增供养','offer'),from+' 至 '+to+'　·　无偿发货，不产生应收','heroactions')+'<div class="stack">'+
+ '<div id="offerStats"></div>'+toolbar('受供对象、商品或备注',['运费暂估','费用已定'],true,select('who',[['','全部对象'],...db.customers.map(c=>[c.id,c.name])],focusOffer,'onchange="focusOffer=this.value;list()"'))+
+ info('供养记录与销售赠品分开统计。商品成本、我方配送费和其他费用统一计入供养支出，在经营利润中扣除一次。点击单据可查看明细或结算暂估运费。')+'</div>'
+}
+function offerList(hit){
+ let a=report(L,from,to).offers.filter(e=>hit(e)&&(!focusOffer||e.c===focusOffer)&&(!sub||sourceOf(e)===sub)&&(!filter||e.pending===(filter==='运费暂估')||filter==='费用已定'&&!e.pending))
+ let freight=sum(a,e=>e.freight),other=sum(a,e=>e.other),n=a.filter(e=>e.pending).length
+ $('offerStats').innerHTML=grid([stat('供养数量',quantity(a),'HandHeart',1,a.length+' 笔 · '+new Set(a.map(e=>e.c)).size+' 个对象'),stat('商品成本',money(sum(a,e=>e.cost)),'Package',0,'按实际出库成本'),stat('配送及其他费用',money(freight+other),'Truck',2,'其中配送费 '+money(freight)),stat('供养支出合计',money(sum(a,e=>e.exp)),'Wallet',3,n?'含 '+n+' 笔暂估运费':'已计入经营费用')],'four')
+ return offerTable(a)
+}
+
+const field=(t,h,cl='')=>'<label class="field '+cl+'"><span>'+t+'</span>'+h+'</label>',inp=(k,v='',attrs='')=>'<input name="'+k+'" id="'+k+'" value="'+esc(v)+'" '+attrs+'>',tf=(t,k,v='',a='')=>field(t,inp(k,v,'maxlength="120" '+a)),nf=(t,k,v=0,step=.01,min=0)=>field(t,inp(k,v,'type="number" min="'+min+'" max="99999999" required step="'+step+'"')),psel=(k,p)=>select(k,db.products.map(x=>[x.id,x.name+' / '+x.u]),p),srcsel=(s=0,k='src',both=false)=>select(k,[...(s===-1?[[-1,'请选择货源']]:[]),...wh.slice(0,both?2:3).map((w,i)=>[i,w])],s),note=(v='')=>field('备注','<textarea name="note" rows="2" maxlength="500">'+esc(v)+'</textarea>'),ck=(k,t,on=false)=>'<label class="flex"><input type="checkbox" name="'+k+'" '+(on?'checked':'')+'>'+t+'</label>',get=k=>$(k)?.value
+function dialog(title,body,foot='',submit=''){
+ $('modal').innerHTML='<form id="form"><div class="between dtop"><h2>'+title+'</h2>'+icon('X',"$('modal').close()",'关闭')+'</div><div class="dmid" id="dmid">'+body+'</div><div id="err" hidden class="error"></div><div class="dbot flex">'+foot+(submit?btn('取消',"$('modal').close()")+'<button class="primary" type="submit">'+ic('Check',17)+(submit==='应用'?submit:submit+' · 存本机')+'</button>':'')+'</div></form>'
+ $('form').onsubmit=e=>{e.preventDefault();if(submit)saveForm()};$('modal').showModal()
+}
+const err=s=>{$('err').hidden=!s;$('err').textContent=s}
+function factorySelect(key,p){let opts=L.buys.filter(a=>a.type==='factory'&&a.p===p&&a.left>0);return opts.length?field('关联水厂待提（可选）',select(key,[['','不关联 · 使用独立成本'],...opts.map(o=>[o.id,o.supplier+' · '+code(o)+' · 余 '+o.left+prod(db,p).u+' · '+money(o.unit)+' / '+prod(db,p).u])])):''}
+function openForm(k,r=''){
+ if(ro&&k!=='range')return
+ formKind=k;ref=r
+ let h='',title=types[k],submit='保存',start=tf('业务日期','date',today(),'type="date" required min="2000-01-01" max="'+today()+'"'),preview='<div id="preview" class="preview"></div>',extra=''
+ if(k==='range'){title='自定义期间';h=grid([tf('开始日期','start',from,'type="date" required min="2000-01-01"'),tf('结束日期','end',to,'type="date" required max="'+today()+'"')]);submit='应用'}
+ if(k==='customer'){
+ let c=cust(db,r)||{};title=r?'编辑客户':'新增客户'
+ h=grid([tf('客户名称 *','name',c.name,'required'),tf('客户类型','channel',c.channel||'普通客户'),tf('联系人','person',c.person),tf('联系电话','tel',c.tel),field('常用发货来源',srcsel(c.src)),nf('账期（天）','days',c.days??0,1),ck('unknownTerms','账期待核',c.termsUnknown),field('收货地址',inp('addr',c.addr,'maxlength="180"'),'span')])+'<h3>专属价格</h3>'+grid(db.products.map(p=>field(esc(p.name)+' / '+p.u,inp('pr'+p.id,c.prices?.[p.id]??'','type="number" min="0" step="0.01" max="99999999" placeholder="默认 '+p.price+'"'))))+'<br>'+note(c.note)}
+ if(k==='product'){
+ let p=prod(db,r)||{};title=r?'编辑商品':'新增商品'
+ h=grid([tf('商品名称 *','name',p.name,'required'),tf('规格描述','spec',p.spec),field('计量单位',select('u',unitlist,p.u,r?'disabled':'')),nf('每单位内装数量','n',p.n??1,1,1),nf('每单位容量（升）','vol',p.vol??1,.001),nf('单仓预警数量','min',p.min??10,1),nf('默认售价','price',p.price??0),nf('水厂采购价','water',p.water??0,'any'),nf('包材成本','pack',p.pack??0,'any'),nf('摊销及其他','other',p.other??0,'any') ,...(r?[tf('变更生效日','effective',today(),'type="date" required max="'+today()+'"')]:[])])+preview+info('水厂直发默认使用基础成本。修改价格不回写已完成的订单，也不改变现有仓库货值。')}
+ if(k==='sale'||k==='offer'||k==='use'){
+ if(!db.customers.length)return dialog('先建立客户档案',info('发货单需要关联一个客户，请先新增客户。'),addBtn('新增客户','customer'))
+ let c=cust(db,r)||db.customers[0],p=db.products[0]
+ let offer=k!=='sale';title=k==='use'?'非销售领用':offer?'新增供养':'新增发货';submit=offer?'确认出库':'确认发货'
+ h=(k==='use'?field('领用类型',select('kind',['试喝','留样','内部领用','独立赠送'])):offer?info('无偿供养，不收货款和运费。水和配送的实际成本计入供养支出，不产生应收。'):'')+grid([field(k==='use'?'领用对象':offer?'受供对象':'客户',select('c',db.customers.map(o=>[o.id,o.name]),c.id)),start,field('发货来源',srcsel(c.src)),tf('收货地址','addr',c.addr)])+
+ '<h3>商品明细</h3><div id="lineWrap"></div>'+btn('添加商品','addLine()','Plus','link')+(offer?'<h3>我方承担费用</h3>'+grid([nf('配送费 / 暂估','freight'),nf('其他直接费用','other'),ck('pending','运费暂估，稍后结算')]):'<h3>费用与收款</h3>'+ 
+ grid([nf('向客户收取运费','ship'),nf('实际配送费 / 暂估','freight'),nf('其他直接费用','other'),nf('整单优惠','off'),nf('本次已收款','paid'),'<div style="padding-top:24px">'+btn('全额收款',"$('paid').value=readSale().total;live()",'Check','btn')+'</div>',ck('pending','运费暂估，稍后结算')]))+preview+note()
+ }
+ if(['sale','offer','use'].includes(k))h='<div class="info">'+ck('handoff','交给仓管确认后再扣库存和记账')+'</div>'+h+'<br>'+grid([tf('发货负责人','sender'),tf('签收人（未签可留空）','signer'),tf('签收单号 / 影像存档位置','evidence'),tf('运输车次 / 批次','trip')]);if(k==='factory')h=grid([start,tf('水厂名称 *','supplier','','required'),field('商品',psel('p')),nf('预购数量','q',100,1,1),nf('水厂单价（不含包材）','unit',db.products[0].water,'any'),nf('已付水款','paid')])+preview+info('只登记待提额度和水款，不增加仓库库存。入库或直发时，关联本单并补充包材等增量成本。')+note()
+ if(['buy','loss','move','adjust'].includes(k)){
+ h=grid([start,field(k==='move'?'调出仓库':'仓库',srcsel(0,'src',true)),field('商品',psel('p')),nf(k==='adjust'?'实际盘点数量':'数量','q',k==='adjust'?0:1,1,k==='adjust'?0:1),
+ ...(k==='buy'?[tf('供应商 *','supplier','','required list="vendors"')+'<datalist id="vendors">'+[...new Set(L.buys.map(b=>b.supplier))].map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist>',nf('采购单价（不含入库运费）','unit',+std(db.products[0]).toFixed(8),'any'),nf('入库运费与搬运','freight'),nf('本次已付（含运费）','paid'),tf('批号','batch'),ck('opening','期初结存，不产生应付'),'<div class="span" id="pool">'+factorySelect('batchRef',db.products[0].id)+'</div>']:k==='move'?[nf('调拨运输费','freight')]:k==='adjust'?[nf('盘盈单位成本','unit',+std(db.products[0]).toFixed(8),'any')]:[])])+preview+note()
+ }
+ if(['cash','pay','freight'].includes(k)){
+ let arr=(k==='pay'?L.buys:k==='freight'?L.rows:L.sales).filter(e=>k==='freight'?e.pending:e.due>0)
+ if(!arr.length)return dialog(title,empty('没有需要处理的单据'),btn('知道了',"$('modal').close()"))
+ let d=L.by[r]||arr[0]
+ h=field('关联原单',select('ref',arr.map(e=>[e.id,e.date+' · '+(e.type==='offer'?'供养 · ':'')+(e.c?cust(db,e.c).name:e.supplier)+' · '+code(e)+'　'+money(k==='freight'?e.freight:e.due)]),d.id))+'<br>'+grid([start,nf(k==='freight'?'最终实际运费':'本次金额','amount',k==='freight'?d.freight:d.due,.01,k==='freight'?0:.01)])+info(k==='freight'?'结算金额将替换原单的暂估运费并更新原发货期间的利润。':'可登记部分金额，系统会自动冲减原单余额。')+note()
+ }
+ if(k==='fee')h=grid([start,field('费用分类',select('kind',['仓储','人工','设计','检测','营销','办公','税费','其他'])),nf('费用金额','amount',0,.01,.01)])+info('仅登记未计入采购单或发货单的费用，避免重复扣除。')+note()
+ if(k==='back'){let e=L.by[r];h=info('退回全部商品和赠品，冲销货款和向客户收取的运费。原配送费及其他支出保留。'+(e.src===2?'直发退回水厂，不入仓。':'退回原仓，按原成本入库。')+' 确认后登记退款 '+money(e.total-e.due)+'。','note')+grid([start,nf('新增退货运费','freight')])+note();submit='确认已退货退款'}
+ dialog(title,h,extra,submit)
+ $('form').oninput=onFormChange
+ if(k==='sale'||k==='offer'||k==='use')addLine()
+ live()
+}
+let lineNum=0
+function addLine(){
+ let x=++lineNum,p=db.products.find(p=>![...document.querySelectorAll('.linebox select')].some(n=>n.value===p.id))||db.products[0],c=cust(db,get('c'))
+ $('lineWrap').insertAdjacentHTML('beforeend','<div class="linebox" data-idx="'+x+'"><div class="flex">'+psel('p'+x,p.id)+icon('Trash2','removeLine('+x+')','移除商品')+'</div>'+(formKind!=='sale'?grid([nf(formKind==='use'?'领用数量':'供养数量','q'+x,1,1,1),'<div style="align-self:end;padding:8px 0">'+badge(formKind==='use'?'非销售出库':'无偿供养','green')+'</div>']):grid([nf('销售数量','q'+x,1,1),nf('赠送数量','g'+x,0,1),nf('销售单价','v'+x,c.prices[p.id]??rateAt(p,get('date')).price)],'three'))+'<div style="margin-top:10px" id="costbox'+x+'"><div id="pool'+x+'">'+factorySelect('pre'+x,p.id)+'</div>'+nf('直发单位成本','cost'+x,+rateAt(p,get('date')).cost.toFixed(8),'any')+'</div><div class="sub" id="stock'+x+'"></div></div>');live()
+}
+const indices=()=>[...document.querySelectorAll('.linebox')].map(n=>n.dataset.idx)
+function removeLine(x){if(indices().length>1){$('p'+x).closest('.linebox').remove();live()}else err('至少保留一行商品')}
+function onFormChange(ev){
+ if(ev.target.name==='handoff')$('form').querySelector('button[type=submit]').textContent=ev.target.checked?'待交仓管 · 存本机':'确认发货 · 存本机';let k=ev.target.id
+ if(k==='ref'){let e=L.by[get(k)];$('amount').value=formKind==='freight'?e.freight:e.due}
+ if(k==='p'&&$('unit')){let p=prod(db,get('p'));$('unit').value=formKind==='factory'?p.water:+std(p).toFixed(8);if($('pool'))$('pool').innerHTML=factorySelect('batchRef',p.id)}
+ if(k==='batchRef'){let p=prod(db,get('p'));$('unit').value=+(get(k)?p.pack+p.other:std(p)).toFixed(8)}
+ if(formKind==='sale'||formKind==='offer'||formKind==='use'){
+ let c=cust(db,get('c'))
+ if(k==='c'){if(c.src===-1&&!$('src').querySelector('option[value="-1"]'))$('src').add(new Option('请选择货源','-1'));$('src').value=c.src;$('addr').value=c.addr}
+ for(let i of indices())if(k==='date'||k==='c'||k==='p'+i||k==='pre'+i){let p=prod(db,get('p'+i));if(k!=='pre'+i){if(formKind==='sale')$('v'+i).value=c.prices[p.id]??rateAt(p,get('date')).price;$('pool'+i).innerHTML=factorySelect('pre'+i,p.id)}$('cost'+i).value=+(get('pre'+i)?p.pack+p.other:rateAt(p,get('date')).cost).toFixed(8)}
+ }
+ live()
+}
+function readSale(){
+ let lines=indices().map(i=>({p:get('p'+i),pre:+get('src')===2?get('pre'+i)||'':'',q:+get('q'+i),gift:formKind!=='sale'?0:+get('g'+i),price:formKind!=='sale'?0:+get('v'+i),cost:+get('cost'+i)}))
+ return {lines,total:formKind!=='sale'?0:round(sum(lines,l=>l.q*l.price)+ +get('ship')- +get('off'))}
+}
+function readEvent(){
+ let e={id:id(),type:formKind},fd=new FormData($('form'))
+ for(let [k,v] of fd){if((formKind==='sale'||formKind==='offer'||formKind==='use')&&/^(p|pre|v|q|g|cost)\d+$/.test(k))continue;e[k]=$('form').elements.namedItem(k).type==='number'||k==='src'?+v:v.trim()}
+ if(formKind==='sale'||formKind==='offer'||formKind==='use'){e.lines=readSale().lines;e.pending=!!e.pending}
+ if(formKind==='back')e.ref=ref
+ if(formKind==='factory')check(e.supplier,'请输入水厂名称')
+ if(formKind==='buy'){check(!e.batchRef||!e.opening,'期初结存不能同时关联待提订货');e.opening=!!e.opening;check(e.supplier,'请输入供应商');check(!e.opening||!e.paid,'期初结存不登记本次已付')}
+ return e
+}
+function live(){
+ let v=$('preview');err('');if(!v)return
+ let s=+get('src'),p=prod(db,get('p')),a=L.stocks[s+p?.id],k=formKind
+ if(k==='product')v.innerHTML=row('基础成本','¥'+num(+get('water')+ +get('pack')+ +get('other'),6))
+ if(k==='factory')v.innerHTML=row('订货水款',money(+get('q')* +get('unit')))
+ if(k==='buy'){let f=L.by[get('batchRef')],due=round(+get('q')* +get('unit')+ +get('freight'));$('unit').previousElementSibling.textContent=f?'追加单价（包材等，不含水款）':'采购单价（不含入库运费）'
+ v.innerHTML=row('入库总成本',money(due+round(+get('q')*(f?.unit||0))))+(f?row('本单新增费用',money(due)):'')+row('当前库存',a.q+p.u)}
+ if(['move','loss','adjust'].includes(k))v.innerHTML=row('当前库存',a.q+p.u)+row(k==='move'?'调入仓库':k==='loss'?'预计结余':'盘点差异',k==='move'?wh[1-s]:(k==='loss'?1:-1)*(a.q- +get('q'))+p.u)
+ if(k==='sale'||k==='offer'||k==='use'){
+ for(let i of indices()){let p=prod(db,get('p'+i)),z=L.stocks[s+p.id];$('costbox'+i).hidden=s!==2;$('cost'+i).previousElementSibling.textContent=get('pre'+i)?'追加单位成本（包材等，不含已订水款）':'直发单位成本';$('cost'+i).required=s===2;$('stock'+i).innerHTML=s===-1?'请选择实际发货来源':z?'当前已录 '+z.q+p.u+'　·　均价 '+money(z.q?z.v/z.q:0):'水厂直发，不扣仓库库存'}
+ try{let e=readEvent(),o=ledger({...db,events:[...db.events,e]}).by[e.id]
+ v.innerHTML=k!=='sale'?row('对方应付','¥0.00')+row('商品成本',money(o.cost))+row('配送及其他费用',money(o.freight+o.other))+row(o.pending?'暂估支出':'支出合计','<strong>'+money(o.exp)+'</strong>'):row('应收合计','<strong>'+money(o.total)+'</strong>')+row('尚欠货款',money(o.due))+row('商品成本',money(o.cost))+row(o.pending?'暂估毛利':'订单毛利','<strong class="'+(o.gp<0?'red':'green')+'">'+money(o.gp)+'　'+pct(o.gp,o.total)+'</strong>')+(o.gp<0?'<b class="red">当前订单预计亏损</b>':'')
+ }catch(e){v.innerHTML='<span class="red">'+esc(e.message)+'</span>'}
+ }
+}
+function saveForm(){
+ try{
+ let k=formKind
+ if(k==='range'){check(get('start')<=get('end'),'日期范围有误');from=get('start');to=get('end');period='自定义';$('modal').close();render();return}
+ let d=structuredClone(db),e=readEvent()
+ if(['product','customer'].includes(k)){
+ let a=k==='product'?d.products:d.customers
+ check(e.name&&!a.some(x=>x.name===e.name&&x.id!==ref),'名称为空或已存在')
+ let x={id:ref||e.id,name:e.name}
+ if(k==='customer'){Object.assign(x,{termsUnknown:!!e.unknownTerms,person:e.person,tel:e.tel,days:e.days,addr:e.addr,channel:e.channel,note:e.note,src:e.src,prices:{}});for(let p of db.products)if(get('pr'+p.id)!=='')x.prices[p.id]=+get('pr'+p.id)}
+ else for(let key of ['n','water','price','spec','pack','other','min','vol','u'])x[key]=e[key]??prod(db,ref)?.u
+ if(ref&&k==='product'){let old=prod(d,ref);check(!d.prices.some(r=>r.p===ref&&r.date>get('effective')),'价格版本需按生效日期顺序登记');d.prices.unshift({p:ref,date:get('effective'),before:old.price,after:x.price,oldCost:std(old),newCost:std(x)})}if(ref)a[a.findIndex(p=>p.id===ref)]=x;else a.unshift(x)
+ }else{
+ if(e.lines)for(let l of e.lines)l.vol=prod(d,l.p).vol;if(k==='sale'||k==='offer'||k==='use')check(new Set(e.lines.map(l=>l.p)).size===e.lines.length,'同一商品请合并为一行')
+ validateEntry(e,d);if(k==='adjust'||k==='loss')check(e.note,'请在备注中填写原因')
+ if(e.handoff){check(!e.paid,'待发订单请在确认发货后登记收款');delete e.handoff;d.drafts.push(e)}else d.events.push(e)
+ }
+ commit(d,(ref&&['product','customer'].includes(k)?'编辑':'新增')+(types[k]||({customer:'客户',product:'商品'})[k])+' '+(e.name||e.date))
+ }catch(e){err(e.message)}
+}
+
+function editDialog(title,body,label,fn){
+ if(ro)return
+ dialog(title,body,'',label)
+ $('form').onsubmit=ev=>{ev.preventDefault();try{let d=structuredClone(db),a=Object.fromEntries(new FormData($('form'))),msg=fn(d,a);if(msg)commit(d,msg)}catch(e){err(e.message)}}
+}
+function openingForm(){
+ editDialog('录入实盘期初',info('以盘点日、仓库、商品为单位录入一次。成本请依据实际批次确认。期初不产生采购支出、应付或盘盈收益。')+grid([field('仓库',srcsel(0,'src',true)),field('商品',psel('p')),tf('实盘日期','date',today(),'type="date" min="'+cutoff+'" max="'+today()+'" required'),nf('实有数量','q','',1),nf('单位成本','unit','','any'),tf('盘点人 / 凭证','note','','required')]),'确认建仓',(d,a)=>{
+ let e={type:'buy',id:id(),src:+a.src,date:a.date,p:a.p,q:+a.q,unit:+a.unit,freight:0,paid:0,opening:true,supplier:'期初盘点',note:a.note}
+ validateEntry(e,d);d.events.push(e);return '实盘建仓 '+wh[e.src]+' '+e.q+prod(d,e.p).u})
+}
+function validateEntry(e,d){
+ if(e.type==='buy'&&e.opening){check(!e.batchRef&&e.date>=cutoff,'请按 实际盘点日建仓');check(!ready(e.src,e.p),'已有期初，请用盘点调整差异');check(!e.q||e.unit>0,'请确认入库成本');check(!L.rows.some(r=>r.src===e.src&&r.p===e.p&&r.type==='buy'&&r.date<=e.date),'已有入库流水，请勿重复建仓')}
+ if(e.lines){
+ check(e.src>=0&&e.src<=2,'请选择实际货源')
+ for(let l of e.lines){
+ if(e.type==='sale'&&l.q>0)check(l.price>0,'缺少销售单价，无偿发货请使用供养或领用')
+ if(e.src===2)check(l.pre||l.cost>0,'请填写直发成本')
+ else check(ready(e.src,l.p)||L.stocks[e.src+l.p].q>0,'本仓尚未录入库存，请先建仓或入库')
+ }
+ }
+ if(e.type==='adjust')check(ready(e.src,e.p),'首次实盘请用期初建仓')
+ if(e.type==='buy'&&!e.opening)check(e.unit>0||e.batchRef,'请核实到货成本')
+ if(e.type==='factory')check(e.unit>0,'请填写订货单价')
+ if(['buy','factory','sale','offer','fee','use'].includes(e.type)){
+ let repeated=d.events.some(x=>!x.void&&x.type===e.type&&x.date===e.date&&['supplier','src','c','q','unit','p','amount','kind','freight'].every(k=>x[k]===e[k])&&JSON.stringify(x.lines)===JSON.stringify(e.lines))
+ if(repeated)check(confirm('当天已有类似单据，确定要再次入账吗？'),'已取消重复入账')
+ }
+ if(e.type==='sale'||e.type==='offer'||e.type==='use'||e.type==='buy'){
+
+ }
+}
+
+function swapList(){
+ let a=L.rows.filter(e=>e.type==='swap')
+ return a.length?panel(heading('等值换货记录')+table(['日期','转出','换入','水款','依据'],a.map(e=>[detail(e),e.date,e.q+prod(db,L.by[e.ref].p).u,e.received+prod(db,L.by[e.target].p).u,money(e.amount),esc(e.note)]))):''
+}
+function swapForm(){
+ if(L.buys.filter(e=>e.type==='factory').length<2)return toast('请先登记同一水厂的两种商品订货单')
+ let a=L.buys.filter(e=>e.type==='factory').map(e=>[e.id,e.supplier+' · '+P(e.p)+' · '+code(e)])
+ editDialog('水厂待提换货',info('仅记录已由水厂确认的等值换货。请填写双方确认的等值数量。','note')+grid([tf('实际换货日','date',today(),'type="date" required max="'+today()+'"'),field('转出订货单',select('ref',a,'mill1')),field('转入订货单',select('target',a,'mill0')),nf('转出数量','q','',1,1),nf('换入数量','received','',1,1)])+note(),'确认已换货',(d,a)=>{check(a.note.trim(),'请记录水厂确认凭证');d.events.push({...a,type:'swap',id:id(),q:+a.q,received:+a.received,amount:round(+a.q*L.by[a.ref].unit)});return '水厂换货 '+a.note})
+}
+function byType(m){
+ let rows=L.rows.filter(e=>e.date>=from&&e.date<=to)
+ return ['销售','退货','供养',...new Set(rows.filter(e=>e.type==='use').map(e=>e.kind)),'报损'].map(k=>{
+ let a=k==='销售'?m.sales.filter(e=>e.type==='sale'):k==='退货'?m.sales.filter(e=>e.type==='back'):k==='供养'?m.offers:rows.filter(e=>e.type==='use'&&e.kind===k)
+
+ if(k==='报损'){let l=rows.filter(e=>e.type==='loss');return ['',k,quantity(l.map(e=>({lines:[{p:e.p,q:e.q,gift:0}]}))),'—',money(sum(l,e=>e.exp)),'—','—',money(sum(l,e=>e.exp))]}
+ return ['',esc(k),quantity(a),money(sum(a,e=>e.total)),money(sum(a,e=>e.cost)),money(sum(a,e=>e.freight+(e.other||0))),k==='销售'||k==='退货'?money(sum(a,e=>e.gp)):'—',money(sum(a,e=>e.exp||0))]
+ })
+}
+function paperButtons(e){
+ let d=db.documents[e.id]||e
+ return '<h3>签收与凭证</h3>'+terms([['负责人',esc(d.sender||'待签')],['签收人',esc(d.signer||'待签')],['凭据位置',esc(d.evidence||'待补')],['运输车次',esc(d.trip||'—')]])+
+ '<div class="tools">'+btn('打印出货单',"dispatchPrint('"+e.id+"')",'Printer')+(ro?'':btn('补录签收凭证',"recordSign('"+e.id+"')",'ClipboardPen'))+'</div>'
+}
+function recordSign(k){
+ let x=db.documents[k]||L.by[k]
+ editDialog('签收与凭证',grid([tf('发货负责人','sender',x.sender),tf('收货签收人','signer',x.signer),tf('签收单号 / 影像存档位置','evidence',x.evidence),tf('运输车次 / 批次','trip',x.trip)])+info('只记录凭据位置，不上传视频。供养请留存签收与影像资料。'),'保存凭据',(d,a)=>{d.documents[k]=a;return '签收记录 '+code(x.id?x:L.by[k])+' '+a.sender+' '+a.signer})
+}
+function dispatchPrint(k){
+ let e=L.by[k],x=db.documents[k]||e
+ dialog('证道天泉 · 出货单',terms([['编号',code(e)],['日期',e.date],['收货单位',e.c?C(e.c):esc(e.n||e.note)],['发货来源',sourceOf(e)],['收货地址',esc(e.addr||'________________')],['车次',esc(x.trip||'________________')]])+
+ panel(table(['商品','规格','实发数量','单位'],e.lines.map(l=>['',P(l.p),esc(prod(db,l.p).spec),l.q+l.gift,prod(db,l.p).u])))+'<p>交接说明　_____________________________________</p><br>'+terms([['负责人',esc(x.sender||'________________')],['收货人',esc(x.signer||'________________')],['发货方签字','________________'],['收货方签字','________________'],['发货日期','________________'],['签收日期','________________']]),btn('返回',detail(e))+btn('打印 / 保存 PDF','window.print()','Printer','primary'))
+}
+function quotePrint(){
+ if($('quote').querySelector(':invalid')||!+$('qn').value)return toast('请先检查报价条件')
+ let n=+get('qn'),g=+get('qg'),price=+get('qprice'),ship=+get('qin'),off=+get('qoff'),p=prod(db,get('qp')),v=n*price+ship-off
+ if(v<0)return toast('折扣超过总额')
+ let name=prompt('报价对象（可留空）','');if(name===null)return
+ dialog('证道天泉 · 报价单',row('致　'+esc(name||'________________'),today())+'<br>'+panel(table(['商品','数量','赠送','单价','货款'],[['',esc(p.name),n+p.u,g+p.u,money(price),money(n*price)]]))+terms([['另收运费',money(ship)],['优惠',money(off)],['含税报价合计',money(v)],['报价人','________________']])+'<p>本单仅用于报价，实际结算以双方确认的订单为准。</p>',btn('打印 / 保存 PDF','window.print()','Printer','primary'))
+}
+function loadsPage(){
+ let a=L.rows.filter(e=>e.pending),previous=L.rows.filter(e=>e.type==='freight'&&e.trip)
+ let h=a.length?'<form id="truck" oninput="splitLive()">'+grid([tf('运输车次 / 凭证号','trip','','required'),tf('运费结算日','date',today(),'type="date" max="'+today()+'" required'),nf('实付总运费','amount',''),field('分摊依据',select('rule',['容量','件数'],db.routeRule))],'four')+
+ '<br>'+table(['选择','日期','业务','对象','本单数量','按升折算','分摊结果'],a.map(e=>['','<input type="checkbox" name="member" value="'+e.id+'">',e.date,types[e.type],C(e.c),quantity([e]),num(weight(e,'容量'),2)+' L','<b id="split'+e.id+'">—</b>']))+'<br>'+(ro?'':'<button class="primary" type="submit">确认分摊并结算</button>')+'</form>':empty('暂无待结算单据。开单勾选「运费暂估」后，可在这里选择同车单据。')
+ return head('拼车运费',ro?'':btn('默认分摊方式 · '+db.routeRule,'setRule()','SlidersHorizontal'),'销售、供养和领用可以同车结算。按单实付的运费请在原单结算。')+'<div class="stack">'+box(heading('待结算发货单')+h)+info('按容量或件数分摊，四舍五入至分并分配尾差。结果替换原单暂估额，保留车次和依据，不再计为独立支出。')+panel(heading('分摊记录')+table(['结算日','车次','发货单','对象','依据','运费'],previous.map(e=>[detail(L.by[e.ref]),e.date,esc(e.trip),code(L.by[e.ref]),C(e.c),esc(e.rule),money(e.amount)])))+'</div>'
+}
+function setRule(){editDialog('运费分摊设置',field('默认规则',select('rule',['容量','件数'],db.routeRule)),'保存',(d,a)=>{d.routeRule=a.rule;return '默认分摊规则 '+a.rule})}
+function weight(e,r){return e.lines.reduce((x,l)=>x+(l.q+l.gift)*(r==='件数'?1:(l.vol??prod(db,l.p).vol)),0)}
+function splitLive(){
+ let ids=new FormData($('truck')).getAll('member'),rule=get('rule'),v=Math.round(+get('amount')*100),w=ids.map(k=>weight(L.by[k],rule)),all=w.reduce((x,y)=>x+y,0),acc=0,last=0
+ for(let x of document.querySelectorAll('#truck b'))x.textContent='—'
+ return ids.map((k,i)=>{acc+=w[i];let next=Math.round(v*acc/all),amount=(next-last)/100;last=next;$('split'+k).textContent=w[i]?money(amount):'缺容量';return {id:id(),type:'freight',date:get('date'),rule,trip:get('trip').trim(),ref:k,amount,weight:w[i]}})
+}
+function hookTruck(){
+ if(!$('truck'))return
+ $('truck').onsubmit=evt=>{evt.preventDefault();try{let a=splitLive();check(a.length&&a.every(x=>x.weight>0&&x.trip),'请选择单据并填写车次，检查商品容量');check(!L.rows.some(e=>e.type==='freight'&&e.trip===a[0].trip),'车次已使用');let d=structuredClone(db);d.events.push(...a);commit(d,'运费分摊 '+a[0].trip+' '+a[0].rule+' '+money(sum(a,e=>e.amount)))}catch(e){toast(e.message)}}
+}
+
+function rateAt(p,date){
+ let a={price:p.price,cost:std(p)}
+ for(let z of db.prices)if(z.p===p.id&&z.date>date)a={price:z.before,cost:z.oldCost}
+ return a
+}
+function prepaySummary(){
+ let f=L.buys.filter(e=>e.type==='factory'),v=sum(f,e=>e.left*e.unit),paid=sum(f.filter(e=>!e.unknown),e=>e.total-e.due),picked=sum(f,e=>(e.q+e.exchange-e.left)*e.unit)
+ return box(heading('水厂水款对账',badge('按采购含税单价'))+grid([['订货总额',money(sum(f,e=>e.total))],['已提水款',money(picked)],['剩余货值',money(v)],['预付净余额',f.some(e=>e.unknown)?'付款待核':money(paid-picked)]].map(([k,v])=>'<div><small>'+k+'</small><h2>'+v+'</h2></div>'),'four')+info('预付净余额 = 已核实付款 − 已提水款。负数表示提货额超过已付款。换货按等值调整。'))+'<br>'
+}
+
+const cutoff='2000-01-01',roleNames={admin:'管理员',stock:'仓管',finance:'财务'},sourceOf=e=>wh[e.src],ready=(s,k)=>L.buys.some(e=>e.src===s&&e.p===k&&e.opening),unresolved=()=>[]
+async function api(op,b={}){return TQ.post(op,b)}
+window.canPull=()=>!busy&&!$('modal').open&&!document.activeElement.matches('input,select,textarea')&&!['quote','loads'].includes(page)
+window.displayTeam=a=>{applyState(a);render()}
+function applyState(a){
+ if(a.me.role==='stock'){location.reload();return}
+ team=a;me=a.me;rev=a.version;db=a.db;L=ledger(db);if(period!=='自定义')periodSet(period)
+}
+function boot(){if(ro){period='累计';team={version:snap.version,db:snap.db,me:{name:'只读查看',role:'finance',local:true},users:[],logs:[],backupErr:false,interfaces:[],network:null};me=team.me;rev=snap.version;db=snap.db;L=ledger(db);periodSet('累计');render();return}period='累计';displayTeam(TQ.view());TQ.initialize()}
+async function commit(d,what,replace=false){
+ if(busy)return
+ busy=true
+ try{let l=ledger(d),n=[...L.sales,...L.offers].filter(s=>s.type!=='back'&&l.by[s.id]&&s.cost!==l.by[s.id].cost).length
+ if(n&&!replace&&!confirm('将重算 '+n+' 笔订单成本，确认继续？'))return
+ if(replace){if(TQ.has())throw Error('请先同步本机记录');await TQ.update(await api('restore',{version:rev,db:d,what}))}
+ else await TQ.finance(d,what)
+ $('modal').close();toast(replace?'备份恢复完成':'已保存到本机 · 请点击同步到服务器')
+ }catch(e){if($('modal').open)err(e.message);else alert(e.message)}finally{busy=false}
+}
+async function operation(op,b={}){
+ try{if(TQ.has()&&op!=='logout')throw Error('请先同步本机记录再操作共享设置')
+ if(op==='logout'&&TQ.has()&&!confirm('本机有待同步记录，下次须用同一账号解锁。确认退出？'))return
+ if(op==='logout'&&!TQ.online()){location.reload();return}
+ let a=await api(op,b)
+ if(['password','logout'].includes(op)){location.reload();return}
+ if(op==='stop'){document.body.textContent='台账已停止。需要使用时双击启动文件。';return}
+ await TQ.update(a);$('modal').close();toast('已更新')
+ }catch(e){if($('modal').open)err(e.message);else alert(e.message)}
+}
+function ledgerNote(){
+ if(ro)return db.events.length?'':box('<h2>账套暂无业务单据</h2><div class="sub">当前为只读快照；待正式账套录入并重新发布后显示。</div>');
+ if(!db.events.length)return box('<div class="between wrap"><div><h2>从实际盘点开始建账</h2><div class="sub">两种商品已预置。请先核对价格和成本，再由仓管提交实盘数量。</div></div><div class="tools">'+btn('设置账号',route('settings'),'UsersRound')+btn('开始建账',route('verify'),'ClipboardCheck','primary')+'</div></div>')
+ return ''
+}
+function startOverview(){
+ if(ro)return '';
+ return box(heading('常用业务',badge('服务器 · 第 '+rev+' 版','green'))+grid([['新增客户','customer','UsersRound'],['无偿供养','offer','HandHeart'],['采购入库','buy','PackagePlus'],['水厂订货','factory','Factory'],['收款登记','cash','WalletCards'],['经营费用','fee','ReceiptText']].map(([t,k,i])=>btn(t,action(k),i,'btn quick')))+ '<br>'+info('财务可直接确认已发货订单，或先发给仓管。待发单不扣库存，确认后才计入发货和应收。'))
+}
+function warehouseOverview(){
+ return panel(heading('库存与待提',link('查看库存',route('stock')))+'<div class="inset">'+[0,1].map(s=>row(wh[s],['p1','p2'].map(k=>{let z=L.stocks[s+k];return z?(ready(s,k)||z.q?z.q+prod(db,k).u:badge(prod(db,k).u+'数待盘','amber')):''}).join('　'),'item')).join('')+row('水厂待提',money(sum(L.buys.filter(e=>e.type==='factory'),e=>e.left*e.unit)),'item')+row('盘点待核',db.counts.length+' 项','item')+link('打开仓管交接',route('dispatch'))+'</div>')
+}
+function openPage(){return head('启账与盘点',btn('录入实盘期初','openingForm()','Plus','primary'),'已录入实盘的货物不要重复入库。水厂直发不计仓库库存。')+'<div class="stack">'+grid([['01　核对商品','售价、基础成本、包装费用和换算单位均可修改。','products'],['02　登记往来','由财务录入实际客户，仓管确认库存。','customers'],['03　核实待提','按剩余待提数量建水厂订货，填写实际水款。','buy']].map(([t,d,k])=>box(heading(t,link('查看',route(k)))+d)),'three')+
+ panel(heading('两仓期初进度',link('审核仓管提交',route('dispatch')))+table(['仓库','商品','实盘期初','当前账面','状态'],Object.values(L.stocks).map(s=>{let x=L.buys.find(e=>e.src===s.src&&e.p===s.p&&e.opening);return ['',wh[s.src],P(s.p),x?x.q+prod(db,s.p).u:'—',x||s.q?s.q+prod(db,s.p).u:'—',x?badge('已建仓','green'):badge('待实盘','amber')]})))+info('本系统由财务和仓管录入实际单据，未导入群聊、V1 客户、银行信息或历史账目。库存变动按各仓加权成本计算。')+'</div>'}
+function billsPage(){let a=L.buys.filter(e=>!e.opening);return head('采购与票据','','点击单据补充发票、合同及凭证编号')+panel(table(['供应商','日期','商品','本单金额','待付款','发票','归档号'],a.map(x=>{let b=db.invoices[x.id]||{};return ["invoiceEdit('"+x.id+"')",esc(x.supplier),x.date,P(x.p),money(x.total),money(x.due),esc(b.invoice||'待核'),esc(b.no)]})))}
+function invoiceEdit(k){let x=L.by[k],b=db.invoices[k]||{};editDialog('票据记录',info(esc(x.supplier)+'　'+money(x.total))+grid([field('发票',select('inv',['待核','待开票','已见发票','已归档','不适用'],b.invoice)),tf('发票号','no',b.no),tf('税率','rate',b.rate),tf('合同归档号','contract',b.contract)])+note(b.note),'保存',(d,a)=>{d.invoices[k]={...a,invoice:a.inv};return '采购票据 '+code(x)})}
+function pricePanel(){return panel(heading('价格变更记录')+table(['生效日','商品','原价','新价','变更后成本'],db.prices.map(x=>['',x.date,P(x.p),money(x.before),money(x.after),money(x.newCost)])))}
+function dispatchPage(){return head('仓管交接',addBtn('新增发货','sale'),'仓管提交的数量由财务核定成本。待发货单不占用库存。')+'<div class="stack">'+panel(heading('待确认发货')+table(['开单日期','对象','来源','商品','操作'],db.drafts.map(e=>['',e.date,C(e.c),wh[e.src],linesText(e),(me.role==='admin'?btn('确认已发',"deliver('"+e.id+"')",'Check','btn mini'):'等待仓管')+btn('撤回',"takeOut('drafts','"+e.id+"')",'','link')])))+panel(heading('待审核盘点')+table(['日期','提交人','仓库','商品','实盘数量','操作'],db.counts.map(e=>['',e.date,esc(e.by),wh[e.src],P(e.p),e.q+prod(db,e.p).u,btn('核实',"acceptCount('"+e.id+"')",'','btn mini')+btn('退回',"takeOut('counts','"+e.id+"')",'','link')])))+'</div>'}
+function takeOut(key,k){if(!confirm('确认撤回这条待处理记录？'))return;let d=structuredClone(db);d[key]=d[key].filter(e=>e.id!==k);commit(d,'撤回交接 '+k.slice(-6))}
+function deliver(k){
+ if(!confirm('已核实发货数量与实际一致？'))return
+ let d=structuredClone(db),i=d.drafts.findIndex(x=>x.id===k);if(i<0)return
+ let [e]=d.drafts.splice(i,1);e.sender=me.name;e.date=now();d.events.push(e);commit(d,'确认发货 '+cust(d,e.c).name)
+}
+function acceptCount(k){
+ let e=db.counts.find(x=>x.id===k),s=L.stocks[e.src+e.p],initial=!ready(e.src,e.p)&&!s.q
+ editDialog('审核实盘',info(esc(e.by)+' · '+e.date+' · '+wh[e.src]+' · '+P(e.p)+'<br>实盘 '+e.q+'，当前账面 '+s.q+'。'+esc(e.note))+(initial||e.q>s.q?nf('确认单位成本','unit',initial?'':s.q?+(s.v/s.q).toFixed(6):'','any'):'')+note(),'确认核对',(d,a)=>{
+ check(!L.rows.some(x=>x.date>e.date&&(x.src===e.src||x.type==='move')&&(x.p===e.p||x.lines?.some(l=>l.p===e.p))),'盘点后已有库存变动，请退回并重新盘点')
+ let x={id:id(),src:e.src,p:e.p,date:e.date,q:e.q,unit:+a.unit||0,note:e.by+' 实盘 '+e.note+' '+a.note,paid:0,freight:0,supplier:'期初盘点'}
+ if((initial&&e.q>0)||e.q>s.q)check(x.unit>0,'请核对单位成本')
+ if(initial)d.events.push({...x,type:'buy',opening:true});else if(e.q!==s.q)d.events.push({...x,type:'adjust'})
+ d.counts=d.counts.filter(o=>o.id!==k);return '确认实盘 '+wh[e.src]+' '+prod(d,e.p).name+' '+e.q})
+}
+function settings(){
+ let owner=me.role==='admin',network=team.network
+ return head('共享与设置',(ro?'':btn('修改密码',"userBox('password')",'Pencil')+btn('退出登录',"operation('logout')",'UserRound')),esc(me.name)+' · '+roleNames[me.role]+' · 数据版本 '+rev)+'<div class="stack">'+
+ (owner?panel(heading('员工账号',btn('新增员工',"userBox('add')",'Plus','primary'))+table(['姓名 / 账号','职责','状态','操作'],team.users.map(u=>['',esc(u.name),roleNames[u.role],badge(u.enabled?'启用':'停用',u.enabled?'green':'gray'),u.role==='admin'?'管理员':btn('重置密码',"userBox('reset','"+u.name+"','"+u.role+"')",'','link')+'　'+btn(u.enabled?'停用':'启用',"changeUser('"+u.name+"')",'','link')])))+
+ grid([box(heading('局域网访问',badge(network?'已开启':'仅本机',network?'green':'gray'))+(network?'<h2>'+esc(network.url)+'</h2><p>截止 '+new Date(network.until).toLocaleString()+'</p><br>'+info('证书 SHA-256 指纹<br><span style="word-break:break-all">'+esc(network.fingerprint)+'</span>')+'<br>':'')+
+ (!me.local?'请在主机上管理局域网。':network?btn('关闭局域网',"operation('unshare')",'','btn danger'):team.interfaces.length?field('选择可信的办公网络',select('ip',team.interfaces.map(n=>[n.ip,n.name+' · '+n.ip])))+'<br>'+btn('开放同网段访问 8 小时','share()','Check','btn'):'未找到局域网地址。')+
+ '<p class="sub">只在可信内网开启。设备首次连接需核对自签名证书指纹。切换网络前请先关闭。</p>'),
+ box(heading('数据备份',badge(team.backupErr?'请检查磁盘':'本机自动保存',team.backupErr?'red':'green'))+info('SQLite 在主机保存，每天留一份本机副本，保留 30 份。请定期导出并另存到其他设备。JSON 仅含账本，账号由本机管理。')+'<br><div class="tools">'+btn('导出账本','backup()','Download')+btn('上一版本','previous()','History')+(me.local?btn('恢复备份',"$('file').click()",'Upload'):'')+'</div>'),
+ box(heading('只读网页',badge(team.publish&&team.publish.pending?'发布中…':team.publish&&team.publish.ok?(team.publish.version===rev?'已发布 · 最新':'已发布 · 有新改动'):team.publish?'发布失败':'未发布',team.publish&&team.publish.pending?'amber':team.publish&&team.publish.ok?(team.publish.version===rev?'green':'amber'):'gray'))+
+ (team.publish?'<p class="sub">上次发布：'+esc(team.publish.at||'')+' · 账本第 '+esc(String(team.publish.version??'—'))+' 版</p><p class="sub">'+esc(team.publish.message||'')+'</p>':'<p class="sub">把当前账本发布为 GitHub Pages 只读页，手机和电脑在任意网络都能查看。</p>')+
+ (team.publish&&team.publish.url?'<p><a href="'+esc(team.publish.url)+'" target="_blank" rel="noopener">打开只读页</a></p>':'')+
+ '<br>'+btn('发布只读页',"publishSite()",'Upload','btn primary')+'<p class="sub">仅管理员可用；需本机已登录 GitHub。发布后约 1–2 分钟生效。</p>')],'cardlist'):'')+
+ panel(heading('最近操作')+table(['时间','操作'],(owner?team.logs.map(x=>['',esc(x.ts),esc(x.actor)+' · '+esc(x.what)]):db.audit.slice(0,100).map(x=>['',esc(x.at),esc(x.what)]))))+
+ (owner&&me.local?btn('停止本机服务器',"if(confirm('所有设备将断开，确认停止？'))operation('stop')",'','btn danger'):'')+'</div>'
+}
+async function publishSite(){
+ try{if(TQ.has())throw Error('请先同步本机记录再发布')
+  if(!confirm('将当前账本发布为只读网页并推送到 GitHub，确认继续？'))return
+  toast('正在发布…')
+  let a=await api('publish');await TQ.update(a);toast('已提交发布，GitHub Pages 约 1–2 分钟后更新')
+ }catch(e){alert(e.message)}
+}
+function share(){if(confirm('仅限可信任的内部网络。确认允许同一子网的员工使用账号登录 8 小时？'))operation('share',{ip:get('ip')})}
+function changeUser(name){if(confirm('切换账号状态并使当前登录失效？'))operation('toggle',{name})}
+function userBox(op,name='',role='finance'){
+ let self=op==='password'
+ editDialog(self?'修改密码':name?'重置密码':'新增员工',grid([...(self?[tf('当前密码','current','','type="password" required')]:name?[info(esc(name))]:[tf('登录账号','name','','required'),field('权限',select('role',[['finance','财务 · 业务账目'],['stock','仓管 · 数量及交接']]))]),tf('新密码，至少 10 个字符','password','','type="password" required minlength="10" autocomplete="new-password"'),tf('确认密码','again','','type="password" required autocomplete="new-password"')]),'确认',(d,a)=>{check(a.password===a.again,'两次密码不同');operation(op,{...a,name:name||a.name,role:a.role||role})})
+}
+async function previous(){let r=await api('previous');if(!r.data)return toast('暂无上一版本');download('台账上一版.json',r.data,'application/json')}
+async function restore(x){try{if(!x.files.length)return;let d=JSON.parse(await x.files[0].text());check(d.book==='TQ-TEAM','仅可恢复共享版账本，不能导入 V1 历史试算数据');if(confirm('即将恢复 '+d.events.length+' 笔单据并替换当前账本。确认继续？')){backup();await commit(d,'恢复备份',true)}}catch(e){alert(e.message)}finally{x.value=''}}
+function help(){dialog('使用顺序',info('管理员在「共享与设置」添加个人账号。在启账与盘点核定成本并录入实盘。财务开单可勾选交给仓管，仓管核实后扣减对应库存，水厂直发不扣仓。待发不计应收，实收款必须单独登记。')+'<p>所有业务修改先保存在本机。点击上方同步到服务器后，其他员工才能看到。无待同步记录时，页面空闲期间约每 9 秒更新一次。点同步管理可查看记录、撤销本地操作或导出加密包。</p>')}
+
+
+function customerView(k){
+ let c=cust(db,k),m=report(L,'','9999',k)
+ dialog(C(k),row(badge(esc(c.channel)),c.termsUnknown?'账期待核':'账期 '+c.days+' 天')+terms([['联系人',esc(c.person)||'—'],['联系电话',esc(c.tel)||'—'],['收货地址',esc(c.addr)||'—'],['默认货源',wh[c.src]||'待选']])+info(db.products.map(p=>P(p.id)+'　'+money(c.prices[p.id]??p.price)+' / '+p.u).join('<br>'))+(c.note?'<p>'+esc(c.note)+'</p>':'')+
+ '<h3>累计往来'+(m.pending?' · 含暂估运费':'')+'</h3>'+terms([['销售总额',money(m.amount)],['订单毛利',money(m.gp)+'　'+pct(m.gp,m.amount)],['商品成本',money(m.cost)],['实际 / 暂估运费',money(m.freight)],['实收净额',money(m.paid)],['已确认应收',m.sales.length?money(m.due):'待核或未成交']])+
+ panel(table(['商品','销售','赠送','合计','折合件数'],db.products.map(p=>{let a=m.sales.flatMap(e=>e.lines).filter(l=>l.p===p.id),b=sum(a,l=>l.q),g=sum(a,l=>l.gift);return ['',P(p.id),b+p.u,g+p.u,b+g+p.u,(b+g)*p.n+(p.u==='箱'&&p.n===24?'瓶':'件')]})))+
+ (m.offers.length?'<h3>无偿供养 · '+quantity(m.offers)+'　'+money(m.offerCost)+'</h3>'+panel(offerTable(m.offers)):'')+'<h3>销售发货与退货记录</h3>'+panel(saleTable(m.sales,true))+'<h3>补收款记录</h3>'+panel(table(['日期','原单号','金额'],L.rows.filter(e=>e.type==='cash'&&e.c===k).map(e=>[detail(e),e.date,code(L.by[e.ref]),money(e.amount)]))),btn('打印','window.print()','Printer')+(ro?'':btn('编辑档案',action('customer',k),'Pencil')+btn('新增供养',action('offer',k),'HandHeart')+addBtn('给该客户发货','sale',k)))
+}
+function detailView(k){
+ let e=L.by[k],t=e.type,h=row(badge(types[t]),e.date+'　#'+code(e)),foot='',extra=''
+ if(e.c)h+=btn(C(e.c)+' '+ic('ChevronRight',14),"customerView('"+e.c+"')",'UsersRound','link')
+ if(t==='offer'||t==='use'){
+ h+=info(sourceOf(e)+'　'+esc(e.addr||'')+(t==='use'?'　·　'+esc(e.kind):'　·　无偿供养，不产生应收'))+panel(table(['商品','数量','商品成本'],e.lines.map(l=>['',P(l.p),l.q+prod(db,l.p).u,money(l.val)])))+terms([['商品成本',money(e.cost)],[e.pending?'暂估配送费':'配送费',money(e.freight)],['其他直接费用',money(e.other)],['支出合计',money(e.exp)]])
+ if(e.pending)foot+=btn('结算运费',action('freight',k),'Truck','primary')
+ }else if(e.lines){
+ h+=info(sourceOf(e)+'　'+esc(e.addr||'')+(e.pending?'　· 运费暂估':''))+panel(table(['商品','数量','赠品','单价','成本小计'],e.lines.map(l=>['',P(l.p),l.q,l.gift,money(l.price),money(l.val)])))
+ h+=terms([['商品净收入',money(e.total-e.ship)],['向客户收运费',money(e.ship)],['总收入',money(e.total)],['商品成本',money(e.cost)],['配送费用',money(e.freight)],['其他费用',money(e.other||0)],['订单毛利',money(e.gp)],['毛利率',pct(e.gp,e.total)],...(t==='sale'?[['发货时已收',money(e.paid)],['当前尚欠',money(e.due)],['收款状态',statTag(e)],['整单优惠',money(e.off)]]:[['退款',money(e.refund)]])])
+ if(t==='sale'&&!e.returned){
+ if(!e.pending&&!e.archive)foot+=btn('整单退货',action('back',k),'Undo2')
+ if(e.pending)foot+=btn('结算运费',action('freight',k),'Truck')
+ if(e.due)foot+=btn('登记收款',action('cash',k),'HandCoins','primary')
+ }
+ }else if(t==='factory'){h+=terms([['水厂',esc(e.supplier)],['商品',P(e.p)],['订货数量',e.q+prod(db,e.p).u],['剩余可提',e.left+prod(db,e.p).u],['采购单价',money(e.unit)],['订货总额',money(e.total)],['已确认首付',e.unknown?'待核':money(e.paid)],['剩余应付',e.unknown?'待核':money(e.due)]])
+ if(e.due)foot+=btn('登记付款',action('pay',k),'Wallet','primary')
+ }else if(t==='buy'){
+ h+=terms([['供应商',esc(e.supplier)],['仓库',sourceOf(e)],['商品',P(e.p)],['入库数量',e.q+prod(db,e.p).u],['批号',esc(e.batch)||'—'],[e.batchRef?'追加单价（不含订水款）':'采购单价',num(e.unit,6)],['入库运费与搬运',money(e.freight)],['含已订水款的入库货值',money(e.value)],['入库已付',money(e.paid)],['待付',e.opening?'期初结存':money(e.due)]])
+ if(e.due)foot+=btn('登记付款',action('pay',k),'Wallet','primary')
+ }else if(e.p)h+=terms([['仓库',sourceOf(e)+(t==='move'?' → '+wh[1-e.src]:'')],['商品',P(e.p)],['数量变化',(e.delta??-e.q)+prod(db,e.p).u],['经营费用',money(e.exp)]])
+ else h+=terms([['项目',esc(e.kind||types[t])],['金额',money(e.amount)]])
+ if(e.batchRef)h+=link('水厂订货 '+code(L.by[e.batchRef]),detail(L.by[e.batchRef]))
+ for(let l of e.lines||[])if(l.pre)h+=link('水厂订货 '+code(L.by[l.pre]),detail(L.by[l.pre]))
+ if(e.type==='swap')h+=terms([['转出',e.q+prod(db,L.by[e.ref].p).u],['换入',e.received+prod(db,L.by[e.target].p).u]]);if(e.type==='freight'&&e.trip)h+=info('车次 '+esc(e.trip)+' · 按'+esc(e.rule)+'分摊 · '+e.weight);if(e.ref)h+=link('查看原单 '+code(L.by[e.ref]),detail(L.by[e.ref]))
+ h+='<p class="mut">备注　'+(esc(e.note)||'无')+'</p>'
+ let deps=L.rows.filter(a=>a.ref===k||a.batchRef===k||a.lines?.some(l=>l.pre===k))
+ if(deps.length)h+='<h3>关联记录</h3>'+deps.map(a=>'<div>'+link(a.date+'　'+types[a.type]+'　'+money(a.amount??a.refund??a.total??0),detail(a))+'</div>').join('')
+ else if(!e.locked&&me.role==='admin')extra=btn('作废',"voidDoc('"+k+"')",'Trash2','btn danger')
+ if(e.lines&&t!=='back')h+=paperButtons(e);if(e.second&&!deps.length&&!ro)extra=btn('撤销核实',`voidDoc('${k}')`,'Undo2','btn danger');if(e.archive&&db.resolutions[e.id]&&!deps.length&&!ro)extra=btn('撤回定性',`undoPrior('${k}')`,'Undo2','btn danger');if(t==='sale'&&!ro&&!e.archive)h+=btn('按此单再开一单',`repeatSale('${k}')`,'Copy','btn');dialog(types[t]+'详情',h,ro?'':extra+foot)
+}
+function repeatSale(k){
+ const e=L.by[k];openForm('sale',e.c);$('src').value=e.src;$('addr').value=e.addr||cust(db,e.c).addr
+ e.lines.forEach((l,j)=>{if(j)addLine();let i=indices()[j];$('p'+i).value=l.p;onFormChange({target:$('p'+i)});$('q'+i).value=l.q;$('g'+i).value=l.gift})
+ live();$('lineWrap').insertAdjacentHTML('beforebegin',info('已复制商品和数量，按当前价格重新计算。请重新核对赠品、费用、收款和水厂订货。'))
+}
+function voidDoc(k){if(db.events.find(e=>e.id===k)?.locked||(L.by[k]?.archive&&!L.by[k]?.second))return;let reason=prompt('作废后将冲回相关库存和金额。请填写作废原因。');if(!reason?.trim())return;try{let d=structuredClone(db),e=d.events.find(a=>a.id===k);e.void=reason;commit(d,'作废 '+code(e)+' '+types[e.type]+'，'+reason)}catch(e){err(e.message)}}
+function tasks(){
+ let a=[];
+ for(let e of L.uses)if(e.pending)a.push([detail(e),C(e.c),'领用运费待结算',money(e.freight),e.date]);for(let e of L.offers)if(e.pending)a.push([detail(e),C(e.c),'供养运费待结算',money(e.freight),e.date])
+ for(let e of L.sales)if(!e.returned){
+ if(e.due){let c=cust(db,e.c),due=addDay(e.date,c.days);a.push([detail(e),C(e.c),!c.termsUnknown&&due<today()?'逾期应收':'待收货款',money(e.due),c.termsUnknown?'账期待核':due])}
+ if(e.pending)a.push([detail(e),C(e.c),'待结算运费',money(e.freight),e.date])
+ if(e.gp<0&&e.type==='sale')a.push([detail(e),C(e.c),e.goods<e.cost?'商品售价低于成本':e.gp+e.freight>=0?'运费致亏':'亏损订单',money(e.gp),e.date])
+ }
+ for(let e of L.buys)if(e.due)a.push([detail(e),esc(e.supplier),'采购待付款',money(e.due),e.date])
+ for(let s of Object.values(L.stocks))if(ready(s.src,s.p)&&s.q<=prod(db,s.p).min)a.push([route('stock'),wh[s.src],'库存偏低',P(s.p),s.q+prod(db,s.p).u])
+ dialog('待办与提醒',info('点击对应记录即可处理。应收按当前客户账期计算到期日，其他事项列示业务日期。')+panel(table(['对象','事项','金额 / 商品','日期或库存'],a)))
+}
+function download(filename,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function backup(){download('证道天泉_备份_'+Date.now()+'.json',JSON.stringify(db),'application/json')}
+function csv(){let rows=[...document.querySelectorAll('#list tr,#listR tr')];let str=rows.map(tr=>[...tr.cells].map(c=>{let s=c.innerText.trim().replaceAll('\n',' ');return '"'+(/^[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n');download(navs[page][0]+'_'+today()+'.csv','\ufeff'+str,'text/csv;charset=utf-8')}
+boot()
+
+</script><!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--></body></html>
